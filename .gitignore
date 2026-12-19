@@ -1,0 +1,6 @@
+/.venv/
+/runs/*
+!/runs/summary/
+__pycache__/
+.env
+*.egg-info/
