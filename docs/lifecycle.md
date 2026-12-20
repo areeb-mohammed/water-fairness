@@ -4,3 +4,4 @@ Project stages and their evidence.
 | --- | --- | --- |
 | CI | [GitHub Actions workflow](../.github/workflows/ci.yml) | Configured |
 | Data | [Benchmark manifest](../data/networks.toml) and [network tests](../tests/test_networks.py) | Source files and SHA-256 recorded |
+| Core build | [EPyT simulator](../wf/sim.py) and [L-Town sanity run](../runs/summary/d1-03-sanity.json) | Net1 and L-Town checks passed |

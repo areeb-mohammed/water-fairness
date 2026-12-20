@@ -1,1 +1,13 @@
 Hydraulic modelling assumptions and departures from published methods.
+
+## Intermittent supply
+
+The benchmark inputs describe pressurised networks operated continuously. The simulator applies daily supply windows to them for research use.
+
+[Abhijith et al. (2023)](https://doi.org/10.2166/hydro.2023.022) combine EPANET 2.2 with a separate solver for household connections, storage and pumping. We use their fill-and-draw concept in EPyT. We could verify the published method and pseudocode, but found no official installable release of EPyT-IWS.
+
+- Each demand junction represents an aggregate household storage volume. Storage starts empty and holds six hours of nominal base demand. Water arriving during supply can meet current demand and fill storage. Later demand draws down storage.
+- Demand follows the original input patterns, scaled by the scenario if supplied. The maximum withdrawal rate is three times current demand, reduced when storage is nearly full. EPANET pressure-driven demand uses a minimum of 0 m and a full-demand head of 15 m with exponent 0.5.
+- The model has one storage volume per demand junction. It omits private pumps, separate sumps and overhead tanks, connection-pipe hydraulics, tank water levels and carryover between days.
+- Pipe flow uses EPANET's pressurised equations, including the model's source and municipal tank conditions. The model omits empty-pipe filling, draining, air, transients and water quality.
+- The solver takes intervals of at most 15 minutes and aligns them with minute-based supply boundaries and input demand patterns. The supplied volume measures withdrawals at demand-node connections. Delivered volume measures consumption from those withdrawals and storage.
