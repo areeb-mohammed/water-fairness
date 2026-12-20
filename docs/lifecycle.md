@@ -1,5 +1,7 @@
 Project stages and their evidence.
 
+[Commit trailer counts](../runs/summary/lifecycle.csv) record the Git revision and the share of commits with a Codex task label for each stage.
+
 | Stage | Proof | Status |
 | --- | --- | --- |
 | CI | [GitHub Actions workflow](../.github/workflows/ci.yml) | Configured |
@@ -11,6 +13,7 @@ Project stages and their evidence.
 | Discovery | [Live Net1 run](../runs/summary/reference/log.md) and [usage ledger](../runs/summary/reference/usage.csv) | Recorded and rescored after review |
 | Testing | [Test suite](../tests/), [screen checks](screens/axe.json), and [print sample](screens/schedule-a4.pdf) | Local checks recorded |
 | Hydraulic review | [Metric and hydraulics findings](reviews/d4-01-red-team.md) | Default demand pattern and replay validation fixed |
+| Demand sensitivity | [Scenario outcomes](../runs/summary/robustness.csv) and [interval figure](../figures/robustness.png) | Accepted nominal schedules evaluated across demand scenarios |
 | Deploy | [Docker build recipe](../Dockerfile) and [local demo](../scripts/demo.py) | Local demo verified and hosted deployment pending |
 | Operate | [Nightly workflow](../.github/workflows/nightly.yml) and [triage prompt](automation-triage.md) | Workflow supplied and scheduled execution pending |
 | Maintain | [Change log](../CHANGELOG.md), [judge review](reviews/d7-02-judge-review.md), and [result checks](../scripts/check_numbers.py) | Local evidence available and incident pending |

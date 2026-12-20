@@ -11,4 +11,4 @@ The router raises effort after two consecutive failed attempts and checks the es
 
 The first live L-Town call exceeded the original token cap before post-call usage was available. Subsequent runs reserve a larger token estimate based on the measured call and record any overrun. The reservation estimates cached input. The reported token and cost checks stop further calls after an overrun.
 
-The experiment comparing fixed efforts and the routed setup still needs live L-Town runs. There is no measured savings claim.
+The experiment comparing fixed efforts and the routed setup still needs its live run matrix. There is no measured savings claim.

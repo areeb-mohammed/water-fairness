@@ -16,6 +16,7 @@ date,task_id,model,effort,outcome,notes
 2026-12-20,D3-04,GPT-6,medium,passed locally,Project candidate skill and prompts prepared
 2026-12-20,D3-05,GPT-6,low,recorded,Live L-Town replay completed and token reservation shortfall documented
 2026-12-20,D4-01,GPT-6,high,reviewed,Metric and hydraulics findings recorded with regressions
+2026-12-20,D4-02,GPT-6,medium,complete for accepted baselines,Two hundred scenarios per available network and method
 2026-12-20,D4-03,GPT-6,high,blocked,Required L-Town Ky1 and Ky6 discovery archives unavailable
 2026-12-20,D4-04,GPT-6,medium,prepared,Matching experiment matrix ready
 2026-12-20,D4-05,GPT-6,medium,prepared,Effort comparison matrix ready

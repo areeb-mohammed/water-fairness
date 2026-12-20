@@ -54,7 +54,11 @@ def benchmark_schedules(network: str) -> dict[str, Schedule]:
     ]:
         if path.exists():
             record = json.loads(path.read_text(encoding="utf-8"))
-            if record["network"] == network and record["best"]:
+            if (
+                record["network"] == network
+                and record["best"]
+                and not record.get("historical")
+            ):
                 archived.append(record["best"]["evaluation"])
     if archived:
         best = max(
@@ -103,6 +107,8 @@ def draw(rows: list[dict[str, object]], output: Path) -> None:
         "bayes_opt": "#1b1d1f",
         "codex": "#a33a2e",
     }
+    labels = {"all_open": "All open", "rotation": "Rotation", "bayes_opt": "Bayesian timing",
+              "codex": "Codex discovery"}
     for index, row in enumerate(accepted):
         median = float(str(row["median"]))
         lower, upper = (float(str(row[key])) for key in ("lower", "upper"))
@@ -116,7 +122,7 @@ def draw(rows: list[dict[str, object]], output: Path) -> None:
         )
     axis.set_yticks(
         list(range(len(accepted))),
-        [f"{row['network']} · {row['method']}" for row in accepted],
+        [f"{row['network']} · {labels[str(row['method'])]}" for row in accepted],
     )
     axis.set_xlabel("Equity (% of demand at worst-served node)")
     axis.set_xlim(0, 101)
@@ -134,16 +140,25 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--network", action="append", choices=network_names())
+    parser.add_argument(
+        "--method",
+        action="append",
+        choices=("all_open", "rotation", "bayes_opt", "codex"),
+    )
+    parser.add_argument("--output", type=Path, default=ROOT / "robustness.csv")
+    parser.add_argument("--figure", type=Path, default=Path("figures/robustness.png"))
     args = parser.parse_args()
     spread = tomllib.loads(BUDGETS_PATH.read_text())["search"]["scenario_spread"]
     jobs = [
         (network, method, schedule, args.count, args.seed, spread)
         for network in args.network or network_names()
         for method, schedule in benchmark_schedules(network).items()
+        if not args.method or method in args.method
     ]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         rows = list(pool.map(_assess, jobs))
-    with (ROOT / "robustness.csv").open("w", newline="", encoding="utf-8") as output:
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("w", newline="", encoding="utf-8") as output:
         columns = (
             "network",
             "method",
@@ -157,4 +172,4 @@ if __name__ == "__main__":
         writer = csv.DictWriter(output, fieldnames=columns)
         writer.writeheader()
         writer.writerows(rows)
-    draw(rows, Path("figures/robustness.png"))
+    draw(rows, args.figure)

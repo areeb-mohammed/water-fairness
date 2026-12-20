@@ -10,7 +10,7 @@ On Net1, discovery reached 100.0% equity in 18 hydraulic evaluations. Rotation r
 | Lifecycle | [Lifecycle log](docs/lifecycle.md), [CI](.github/workflows/ci.yml), [nightly check](.github/workflows/nightly.yml) |
 | Codex fit | [Skill, router and discovery](docs/codex-usage.md), [recorded Net1 run](runs/summary/reference/log.md), [fit experiment](docs/fit-experiment.md) |
 | Model discipline | [Routing and usage evidence](docs/model-discipline.md) |
-| Working result | [Baseline comparison](runs/summary/baselines.csv), [replay evidence](runs/summary/reference.json), [interface screens](docs/screens/) |
+| Working result | [Baseline comparison](runs/summary/baselines.csv), [demand sensitivity](figures/robustness.png), [replay evidence](runs/summary/reference.json), [interface screens](docs/screens/) |
 | Originality | [Prior work](docs/originality.md), [finding and transfer status](docs/finding.md) |
 
 ## Run the demo
