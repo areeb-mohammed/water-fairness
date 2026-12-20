@@ -1,0 +1,33 @@
+[search]
+evaluations = 50
+scenario_spread = 0.20
+
+["L-Town"]
+volume_m3 = 5500
+minimum_pressure_m = 5
+supply_window = [0, 1440]
+
+[Ky1]
+volume_m3 = 3000
+minimum_pressure_m = 5
+supply_window = [0, 1440]
+
+[Ky6]
+volume_m3 = 8000
+minimum_pressure_m = 5
+supply_window = [0, 1440]
+
+[Ky8]
+volume_m3 = 9000
+minimum_pressure_m = 5
+supply_window = [0, 1440]
+
+[Net1]
+volume_m3 = 8500
+minimum_pressure_m = 5
+supply_window = [0, 1440]
+
+[Net3]
+volume_m3 = 66000
+minimum_pressure_m = 5
+supply_window = [0, 1440]

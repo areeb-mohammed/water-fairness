@@ -10,7 +10,7 @@ requires-python = ">=3.11"
 dependencies = ["epyt>=2.3,<3", "networkx>=3,<4"]
 
 [project.optional-dependencies]
-dev = ["ruff", "mypy", "pytest", "pip-audit"]
+dev = ["ruff", "mypy", "pytest", "pip-audit", "hypothesis"]
 
 [tool.setuptools.packages.find]
 include = ["wf", "wf.*"]

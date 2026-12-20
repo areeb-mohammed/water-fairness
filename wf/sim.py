@@ -1,7 +1,9 @@
 """Pressure-driven supply with household storage."""
 
 import itertools
+import warnings
 from collections import defaultdict
+from dataclasses import replace
 from math import gcd, isfinite
 from typing import cast
 
@@ -63,7 +65,24 @@ def simulate(
         node_zones = {
             node: zone.id for zone in load_zones(network) for node in zone.demand_nodes
         }
-        return _simulate(model, schedule, demand_scenario or {}, node_zones)
+        with warnings.catch_warnings(record=True) as issues:
+            warnings.simplefilter("always", UserWarning)
+            result = _simulate(model, schedule, demand_scenario or {}, node_zones)
+        hydraulic = tuple(
+            sorted(
+                {
+                    str(issue.message)
+                    for issue in issues
+                    if "hydraulically" in str(issue.message).lower()
+                }
+            )
+        )
+        for issue in issues:
+            if str(issue.message) not in hydraulic:
+                warnings.warn_explicit(
+                    issue.message, issue.category, issue.filename, issue.lineno
+                )
+        return replace(result, hydraulic_warnings=hydraulic)
     finally:
         model.unload()
 
