@@ -3,10 +3,13 @@
 import hashlib
 import json
 import tomllib
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from shutil import copyfile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -84,13 +87,30 @@ def network_path(name: str) -> Path:
 
 def load_network(name: str) -> epanet:
     """Open a checked network in EPyT. The caller owns the model."""
-    return epanet(str(network_path(name)), display_msg=False)
+    return epanet(
+        str(network_path(name)), display_msg=False, display_warnings=False
+    )
+
+
+@contextmanager
+def open_network(name: str) -> Iterator[epanet]:
+    """Give a solver its own temporary files and close it after use."""
+    source = network_path(name)
+    with TemporaryDirectory(dir=source.parent, prefix=".solver-") as directory:
+        private_copy = Path(directory) / source.name
+        copyfile(source, private_copy)
+        model = epanet(
+            str(private_copy), display_msg=False, display_warnings=False
+        )
+        try:
+            yield model
+        finally:
+            model.unload()
 
 
 def network_summary(name: str) -> NetworkSummary:
     """Count model elements using EPANET's classifications."""
-    model = load_network(name)
-    try:
+    with open_network(name) as model:
         return NetworkSummary(
             model.getNodeCount(),
             model.getNodeJunctionCount(),
@@ -98,5 +118,3 @@ def network_summary(name: str) -> NetworkSummary:
             model.getLinkValveCount(),
             model.getNodeTankCount(),
         )
-    finally:
-        model.unload()

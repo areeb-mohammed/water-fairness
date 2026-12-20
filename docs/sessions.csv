@@ -8,3 +8,4 @@ date,task_id,model,effort,outcome,notes
 2026-12-20,D2-02a,GPT-6,medium,passed locally,Operation count matches scheduled intervals
 2026-12-20,D2-03,GPT-6,low,blocked,Ky1 and Ky8 did not both pass the configured hydraulic limits
 2026-12-20,D2-03a,GPT-6,medium,passed locally,Fixed baseline results and rejection evidence saved
+2026-12-20,D2-04,GPT-6,high,passed locally,Three seeded optimiser runs on each benchmark

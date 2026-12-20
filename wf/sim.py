@@ -9,7 +9,7 @@ from typing import cast
 
 from epyt import epanet  # type: ignore[import-untyped]
 
-from wf.networks import load_network, load_zones
+from wf.networks import load_zones, open_network
 from wf.types import DemandScenario, Schedule, SupplyResult
 
 DAY_S = 86400
@@ -32,6 +32,10 @@ FLOW_M3_PER_S = {
     "CMS": 1.0,
 }
 US_FLOW_UNITS = {"CFS", "GPM", "MGD", "IMGD", "AFD"}
+
+
+class HydraulicError(RuntimeError):
+    """A hydraulic solve could not produce a result for the full day."""
 
 
 def schedule_windows(
@@ -60,8 +64,7 @@ def simulate(
     network: str, schedule: Schedule, demand_scenario: DemandScenario | None = None
 ) -> SupplyResult:
     """Run one day from empty household storage and source initial conditions."""
-    model = load_network(network)
-    try:
+    with open_network(network) as model:
         node_zones = {
             node: zone.id for zone in load_zones(network) for node in zone.demand_nodes
         }
@@ -83,8 +86,6 @@ def simulate(
                     issue.message, issue.category, issue.filename, issue.lineno
                 )
         return replace(result, hydraulic_warnings=hydraulic)
-    finally:
-        model.unload()
 
 
 def _simulate(
@@ -193,14 +194,14 @@ def _simulate(
                         previous[key] = target
             solved = cast(int, model.runHydraulicAnalysis())
             if solved != time_s:
-                raise RuntimeError(
+                raise HydraulicError(
                     f"EPANET returned {solved} s for a step at {time_s} s"
                 )
             flows = model.getNodeActualDemand()
             pressures = model.getNodePressure()
             elapsed = cast(int, model.nextHydraulicAnalysisStep())
             if elapsed <= 0:
-                raise RuntimeError(
+                raise HydraulicError(
                     f"EPANET stopped before the end of the daily simulation at {time_s} s"
                 )
             for index in demand_nodes:

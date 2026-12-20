@@ -21,3 +21,7 @@ The meshed networks can have several feeds across a cell boundary. The simulator
 ## Fixed baseline results
 
 The full-day all-open and equal-slot rotation schedules satisfy the research limits on L-Town, Ky6, Net1 and Net3. The nominal runs on Ky1 and Ky8 include pressure or hydraulic convergence failures. [Rejected rows](../runs/summary/baselines-rejected.json) retain the reasons and have blank scores. A solver sensitivity check with additional hydraulic iterations resolved the convergence warnings on these four fixed schedules. It still found pressure below the configured 5 m floor on both Ky1 schedules and on Ky8 all-open.
+
+## Timing search
+
+[The 2024 volume-driven flow-control study](https://www.sciencedirect.com/science/article/abs/pii/S2210670724004402) uses Bayesian optimisation to choose flow-control-valve schedules. This baseline uses Optuna TPE, one open interval per zone, a 15-minute grid and virtual binary shutoffs. It keeps the separate research simulator and shortfall objective documented above. Every seed starts with all zones open for the first half of the allowed window. Rejected simulations consume an evaluation and receive the lowest objective value.
