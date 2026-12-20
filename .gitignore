@@ -1,4 +1,5 @@
 /.venv/
+/data/inp/
 /runs/*
 !/runs/summary/
 __pycache__/
