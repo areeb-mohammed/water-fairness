@@ -50,7 +50,8 @@ def runs() -> dict[str, Run]:
             if identity in seen_archives:
                 continue
             seen_archives.add(identity)
-            run_id = "-".join(path.relative_to(RUNS).parts[:-1])
+            arrival = archive["created_at"]
+            run_id = f"{archive['network'].lower()}-codex-{archive['seed']}-{arrival[11:19].replace(':', '')}"
             records[run_id] = Run(
                 run_id,
                 archive["network"],
