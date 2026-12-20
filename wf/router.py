@@ -62,7 +62,10 @@ def within_budget(model: str, used: Usage, cost_cap: float | None = None) -> boo
     """Stop before a call whose configured allowance would exceed either budget."""
     budget = tomllib.loads(BUDGETS_PATH.read_text(encoding="utf-8"))["search"]
     allowance = price(
-        model, budget["reserve_input_tokens"], 0, budget["reserve_output_tokens"]
+        model,
+        budget["reserve_input_tokens"],
+        budget["reserve_cached_tokens"],
+        budget["reserve_output_tokens"],
     )
     allowed_cost = float(budget["max_cost_usd"])
     if cost_cap is not None:
@@ -74,4 +77,16 @@ def within_budget(model: str, used: Usage, cost_cap: float | None = None) -> boo
         + allowance.output_tokens
         <= int(budget["max_tokens"])
         and used.cost_usd + allowance.cost_usd <= allowed_cost
+    )
+
+
+def exceeded_budget(usage: Usage, cost_cap: float | None = None) -> bool:
+    """Identify a reported token or estimated cost overrun after a turn."""
+    budget = tomllib.loads(BUDGETS_PATH.read_text(encoding="utf-8"))["search"]
+    allowed_cost = float(budget["max_cost_usd"])
+    if cost_cap is not None:
+        allowed_cost = min(allowed_cost, cost_cap)
+    return (
+        usage.input_tokens + usage.output_tokens > int(budget["max_tokens"])
+        or usage.cost_usd > allowed_cost
     )

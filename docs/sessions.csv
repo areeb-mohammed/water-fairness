@@ -14,7 +14,7 @@ date,task_id,model,effort,outcome,notes
 2026-12-20,D3-02,GPT-6,high,passed locally,Profiles and fake Codex usage tests passed
 2026-12-20,D3-03,GPT-6,high,passed locally,Live Net1 reference and fake Codex test completed
 2026-12-20,D3-04,GPT-6,medium,passed locally,Project candidate skill and prompts prepared
-2026-12-20,D3-05,GPT-6,low,blocked,Live L-Town run requires approval
+2026-12-20,D3-05,GPT-6,low,recorded,Live L-Town replay completed and token reservation shortfall documented
 2026-12-20,D4-01,GPT-6,high,reviewed,Metric and hydraulics findings recorded with regressions
 2026-12-20,D4-03,GPT-6,high,blocked,Required L-Town Ky1 and Ky6 discovery archives unavailable
 2026-12-20,D4-04,GPT-6,medium,prepared,Matching experiment matrix ready

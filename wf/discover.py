@@ -29,7 +29,7 @@ from wf.evaluation_budget import (
 from wf.limits import load_limits
 from wf.networks import network_names
 from wf.optimise import ranking, search
-from wf.router import TaskKind, Usage, route, within_budget
+from wf.router import TaskKind, Usage, exceeded_budget, route, within_budget
 from wf.sim import HydraulicError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +73,7 @@ def _write_run(
     usage: Usage,
     archive: list[ArchiveEntry],
     initial_acceptance: list[bool],
+    budget_overrun: bool,
 ) -> None:
     best = max(archive, key=lambda entry: ranking(entry.evaluation), default=None)
     report = {
@@ -85,6 +86,7 @@ def _write_run(
         "best": asdict(best) if best else None,
         "archive": [asdict(entry) for entry in archive],
         "initial_acceptance": initial_acceptance,
+        "budget_overrun": budget_overrun,
     }
     (directory / "archive.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
@@ -267,10 +269,15 @@ def discover(
                 log_usage(
                     usage_path, directory.name, selected, result_usage, before, after
                 )
+                budget_overrun = exceeded_budget(usage, cost_cap)
                 with log_path.open("a", encoding="utf-8") as log:
                     log.write(
                         f"\n- {message} {remaining(ledger)} hydraulic evaluations remain.\n"
                     )
+                    if budget_overrun:
+                        log.write(
+                            "\nStopped after the model reported usage above the configured budget.\n"
+                        )
                 _write_run(
                     directory,
                     network,
@@ -280,7 +287,10 @@ def discover(
                     usage,
                     archive,
                     initial_acceptance,
+                    budget_overrun,
                 )
+            if budget_overrun:
+                break
     finally:
         if previous_ledger is None:
             os.environ.pop(LEDGER_ENV, None)
@@ -295,6 +305,7 @@ def discover(
         usage,
         archive,
         initial_acceptance,
+        exceeded_budget(usage, cost_cap),
     )
     return directory / "archive.json"
 

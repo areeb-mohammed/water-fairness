@@ -2,7 +2,7 @@
 
 ## v0.1.0 — Benchmark and discovery
 
-Verified six source models, added pressure-driven daily simulation with household storage, and compared fixed schedules with seeded Bayesian timing. Recorded a live Net1 Codex run and made it replayable.
+Verified six source models, added pressure-driven daily simulation with household storage, and compared fixed schedules with seeded Bayesian timing. Recorded and replayed live Codex runs on Net1 and L-Town.
 
 ## v0.2.0 — Simulation review interface
 

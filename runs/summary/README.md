@@ -6,3 +6,4 @@
 - [L-Town sanity result](d1-03-sanity.json) records the original one-zone hydraulic test.
 - [Net1 reference replay](reference.json) summarises the corrected score and the original search budget and usage.
 - [Recorded programs and decisions](reference/) include the original archive, rescored archive, search log, and usage.
+- [L-Town discovery](d3-05.md) compares the live run with the baselines. [Its recorded candidate and usage](ltown-reference/) can be replayed separately.
