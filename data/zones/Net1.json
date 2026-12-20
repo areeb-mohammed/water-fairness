@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1",
+    "inlet_reference": "112",
+    "demand_nodes": [
+      "11",
+      "12",
+      "21"
+    ],
+    "distance_links": 2
+  },
+  {
+    "id": "2",
+    "inlet_reference": "112",
+    "demand_nodes": [
+      "22",
+      "23"
+    ],
+    "distance_links": 5
+  },
+  {
+    "id": "3",
+    "inlet_reference": "121",
+    "demand_nodes": [
+      "31",
+      "32"
+    ],
+    "distance_links": 5
+  },
+  {
+    "id": "4",
+    "inlet_reference": "12",
+    "demand_nodes": [
+      "13"
+    ],
+    "distance_links": 4
+  }
+]

@@ -11,3 +11,9 @@ The benchmark inputs describe pressurised networks operated continuously. The si
 - The model has one storage volume per demand junction. It omits private pumps, separate sumps and overhead tanks, connection-pipe hydraulics, tank water levels and carryover between days.
 - Pipe flow uses EPANET's pressurised equations, including the model's source and municipal tank conditions. The model omits empty-pipe filling, draining, air, transients and water quality.
 - The solver takes intervals of at most 15 minutes and aligns them with minute-based supply boundaries and input demand patterns. The supplied volume measures withdrawals at demand-node connections. Delivered volume measures consumption from those withdrawals and storage.
+
+## Supply zones
+
+NetworkX partitions the undirected benchmark graph by distance in links. The first seed is the demand node nearest a reservoir. Each subsequent seed is the demand node farthest from the nearest existing seed. Distance to a reservoir and node ID break ties. A nearest-seed cell defines each zone. Its closest boundary pipe to a reservoir is recorded as a map reference. If there is no boundary pipe, the closest boundary link is recorded instead.
+
+The meshed networks can have several feeds across a cell boundary. The simulator models a virtual shutoff that gates withdrawals in each cell while retaining the original distribution paths. Field isolation requires a separate hydraulic and topology review.

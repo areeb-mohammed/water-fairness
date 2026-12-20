@@ -1,6 +1,7 @@
 """Download and open verified EPANET models."""
 
 import hashlib
+import json
 import tomllib
 from dataclasses import dataclass
 from io import BytesIO
@@ -21,6 +22,30 @@ class NetworkSummary:
     pipes: int
     valves: int
     tanks: int
+
+
+@dataclass(frozen=True)
+class Zone:
+    id: str
+    inlet_reference: str
+    demand_nodes: tuple[str, ...]
+    distance_links: int
+
+
+def load_zones(name: str) -> tuple[Zone, ...]:
+    """Read the checked-in demand groups for a benchmark."""
+    if name not in network_names():
+        raise ValueError(f"Unknown network {name!r}")
+    data = json.loads((DATA_DIR / "zones" / f"{name}.json").read_text())
+    return tuple(
+        Zone(
+            row["id"],
+            row["inlet_reference"],
+            tuple(row["demand_nodes"]),
+            row["distance_links"],
+        )
+        for row in data
+    )
 
 
 def network_names() -> tuple[str, ...]:

@@ -7,7 +7,7 @@ from typing import cast
 
 from epyt import epanet  # type: ignore[import-untyped]
 
-from wf.networks import load_network
+from wf.networks import load_network, load_zones
 from wf.types import DemandScenario, Schedule, SupplyResult
 
 DAY_S = 86400
@@ -60,13 +60,19 @@ def simulate(
     """Run one day from empty household storage and source initial conditions."""
     model = load_network(network)
     try:
-        return _simulate(model, schedule, demand_scenario or {})
+        node_zones = {
+            node: zone.id for zone in load_zones(network) for node in zone.demand_nodes
+        }
+        return _simulate(model, schedule, demand_scenario or {}, node_zones)
     finally:
         model.unload()
 
 
 def _simulate(
-    model: epanet, schedule: Schedule, scenario: DemandScenario
+    model: epanet,
+    schedule: Schedule,
+    scenario: DemandScenario,
+    node_zones: dict[str, str],
 ) -> SupplyResult:
     units = model.getFlowUnits()
     flow_conversion = FLOW_M3_PER_S[units]
@@ -90,7 +96,9 @@ def _simulate(
             "Demand scenario needs known demand nodes and finite nonnegative factors"
         )
 
-    zones = {index: "1" for index in demand_nodes}
+    if set(demand_nodes.values()) != node_zones.keys():
+        raise ValueError("Zone assignments must cover every demand node")
+    zones = {index: node_zones[name] for index, name in demand_nodes.items()}
     windows = schedule_windows(schedule, set(zones.values()))
     boundaries = [
         second
