@@ -13,5 +13,6 @@ The secondary score is the demand-weighted mean supply ratio among the worst-ser
 Reject schedules that exceed the network's configured daily volume in m³, record a served-node pressure below its floor in m of head, use over two operations in a zone, or contain supply outside the allowed minutes from midnight. An opening and its closing count as two operations.
 
 Results with an EPANET imbalance or instability warning are rejected before scoring.
+The result's operation count must agree with the schedule. The reported pressure is the minimum at steps with positive withdrawal.
 
 The numeric limits are research inputs for these benchmarks. They do not represent service requirements or operating instructions for a utility.

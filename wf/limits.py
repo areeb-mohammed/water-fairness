@@ -52,6 +52,8 @@ def violations(result: SupplyResult, schedule: Schedule, limits: Limits) -> list
         problems.append("served-node pressure below minimum or unavailable")
     if any(count > 1 for count in Counter(zone for zone, _, _ in schedule).values()):
         problems.append("more than two valve operations in a zone")
+    elif result.valve_operations != 2 * len(schedule):
+        problems.append("reported valve operations disagree with schedule")
     start, end = limits.supply_window
     if any(not start <= opening < closing <= end for _, opening, closing in schedule):
         problems.append("supply outside daily window")

@@ -6,7 +6,7 @@ Reviewed the scoring code against [the specification](../metrics.md) and [Kurian
 
 **Severity:** Medium for replayed or imported results. A result reporting two operations can be paired with an empty schedule. The time and per-zone checks accept that pair if the pressure and volume are within limits.
 
-Require the simulator's operation count to match the two operations represented by each schedule entry. The expected-failure test records the inconsistent example.
+The simulator's operation count must now match the two operations represented by each schedule entry. The regression test records the inconsistent example.
 
 ## 2. Worst service and equal service answer different questions
 
