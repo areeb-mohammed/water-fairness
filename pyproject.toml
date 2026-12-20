@@ -7,13 +7,19 @@ name = "wf"
 version = "0.1.0"
 description = "Evaluate water sharing in intermittent supply networks."
 requires-python = ">=3.11"
-dependencies = ["epyt>=2.3,<3", "networkx>=3,<4", "optuna>=4,<6"]
+dependencies = [
+    "epyt>=2.3,<3", "networkx>=3,<4", "optuna>=4,<6",
+    "fastapi", "jinja2", "matplotlib", "uvicorn",
+]
 
 [project.optional-dependencies]
-dev = ["ruff", "mypy", "pytest", "pip-audit", "hypothesis"]
+dev = ["ruff", "mypy", "pytest", "pip-audit", "hypothesis", "httpx", "playwright"]
 
 [tool.setuptools.packages.find]
 include = ["wf", "wf.*"]
+
+[tool.setuptools.package-data]
+"wf.web" = ["templates/*.html", "static/*.css", "static/fonts/*"]
 
 [tool.ruff]
 target-version = "py311"

@@ -1,0 +1,11 @@
+{
+  "title": "Water Fairness",
+  "creators": [{"name": "Mohammed, Areeb"}],
+  "upload_type": "software",
+  "license": "MIT",
+  "keywords": ["intermittent water supply", "distribution equity", "hydraulic simulation", "EPANET"],
+  "related_identifiers": [
+    {"identifier": "10.5281/zenodo.4017659", "relation": "isSupplementedBy", "scheme": "doi", "resource_type": "dataset"},
+    {"identifier": "10.2166/hydro.2023.022", "relation": "references", "scheme": "doi", "resource_type": "publication-article"}
+  ]
+}

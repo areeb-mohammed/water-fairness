@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "map.html" import network_map %}
+{% block title %}Compare {{ run.network }} · Water Fairness{% endblock %}
+{% block content %}
+<h1>Supply comparison</h1>
+<div class="split comparison">
+  <section><h2>Today (rotation)</h2>{{ network_map(maps[0], 'Rotation supply', 'rotation-map') }}</section>
+  <section><h2>Proposed</h2>{{ network_map(maps[1], 'Proposed supply', 'proposed-map') }}</section>
+</div>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Supply measures">
+<table>
+  <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Today</th><th scope="col" class="num">Proposed</th></tr></thead>
+  <tbody>
+    {% for key, label in [('equity','Equity (%)'), ('worst_decile','Worst-served 10% (% of demand)')] %}
+      <tr><th scope="row">{{ label }}</th>{% for item in [today, proposal] %}
+      <td class="num">{{ "%.1f"|format(item.score[key] * 100) if item and item.score else "—" }}</td>
+      {% endfor %}</tr>
+    {% endfor %}
+    {% for key, label in [('total_supplied_m3','Total supplied (m³)'), ('valve_operations','Valve operations')] %}
+      <tr><th scope="row">{{ label }}</th>{% for item in [today, proposal] %}
+      <td class="num">{% if item %}{{ "%.1f"|format(item.result[key]) if key == 'total_supplied_m3' else item.result[key] }}{% else %}—{% endif %}</td>
+      {% endfor %}</tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

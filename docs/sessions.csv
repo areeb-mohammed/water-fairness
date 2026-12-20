@@ -9,3 +9,29 @@ date,task_id,model,effort,outcome,notes
 2026-12-20,D2-03,GPT-6,low,blocked,Ky1 and Ky8 did not both pass the configured hydraulic limits
 2026-12-20,D2-03a,GPT-6,medium,passed locally,Fixed baseline results and rejection evidence saved
 2026-12-20,D2-04,GPT-6,high,passed locally,Three seeded optimiser runs on each benchmark
+2026-12-20,D2-05,GPT-6,medium,passed locally,Net1 benchmark passes with 50 evaluations
+2026-12-20,D3-01,GPT-6,high,passed locally,Examples and candidate process checks passed
+2026-12-20,D3-02,GPT-6,high,passed locally,Profiles and fake Codex usage tests passed
+2026-12-20,D3-03,GPT-6,high,passed locally,Live Net1 reference and fake Codex test completed
+2026-12-20,D3-04,GPT-6,medium,passed locally,Project candidate skill and prompts prepared
+2026-12-20,D3-05,GPT-6,low,blocked,Live L-Town run requires approval
+2026-12-20,D4-01,GPT-6,high,reviewed,Metric and hydraulics findings recorded with regressions
+2026-12-20,D4-03,GPT-6,high,blocked,Required L-Town Ky1 and Ky6 discovery archives unavailable
+2026-12-20,D4-04,GPT-6,medium,prepared,Matching experiment matrix ready
+2026-12-20,D4-05,GPT-6,medium,prepared,Effort comparison matrix ready
+2026-12-20,D5-01,GPT-6,high,passed locally,Run pages and network SVG checked
+2026-12-20,D5-02,GPT-6,medium,passed locally,Approval form and A4 layout checked
+2026-12-20,D5-03,GPT-6,low,passed locally,Numeric rejection verified
+2026-12-20,D5-04,GPT-6,medium,reviewed,Desktop and mobile findings recorded
+2026-12-20,D5-05,GPT-6,low,draft,Release notes prepared
+2026-12-20,D6-01,GPT-6,medium,prepared,Nightly workflow and triage prompt supplied
+2026-12-20,D6-02,GPT-6,medium,blocked,No staged incident issue or fix exists
+2026-12-20,D6-03,GPT-6,medium,partial,Local demo replay passes and Docker runtime unavailable
+2026-12-20,D6-04,GPT-6,low,prepared,Citation and archive metadata supplied
+2026-12-20,D6-05,GPT-6,medium,prepared,Lifecycle and architecture documentation supplied
+2026-12-20,D7-01,GPT-6,low,partial,Reference figures rebuilt and checked from recorded evidence
+2026-12-20,D7-02,GPT-6,xhigh,reviewed,Ten open issues documented in skeptical review
+2026-12-20,D7-03,GPT-6,medium,prepared,README scorecard links evidence
+2026-12-20,D7-04,GPT-6,high,draft,Preprint source records outstanding evidence
+2026-12-20,D7-05,GPT-6,low,prepared,Three-minute demo script supplied
+2026-12-20,D7-06,GPT-6,low,blocked,Open experiments and release prerequisites remain

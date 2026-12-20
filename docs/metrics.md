@@ -14,5 +14,6 @@ Reject schedules that exceed the network's configured daily volume in m³, recor
 
 Results with an EPANET imbalance or instability warning are rejected before scoring.
 The result's operation count must agree with the schedule. The reported pressure is the minimum at steps with positive withdrawal.
+Delivered volume cannot exceed supplied volume by more than 0.1%. Pump capacity and disconnection warnings also invalidate a run.
 
 The numeric limits are research inputs for these benchmarks. They do not represent service requirements or operating instructions for a utility.

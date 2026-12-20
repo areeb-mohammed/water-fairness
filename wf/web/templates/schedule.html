@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% macro time_of_day(minute) %}{{ "%02d:%02d"|format(minute // 60, minute % 60) }}{% endmacro %}
+{% block title %}{{ run.network }} schedule · Water Fairness{% endblock %}
+{% block content %}
+<h1>Operator schedule</h1>
+<p>{{ run.data.idea or methods[run.method] ~ ' determines the opening and closing times for each zone.' }} Boundary links are references for field review.</p>
+{% if evaluation and evaluation.score %}
+<div class="table-scroll" role="region" aria-label="Operator schedule table" tabindex="0">
+<table class="schedule-table">
+  <thead><tr><th scope="col">Zone</th><th scope="col">Valve reference</th>
+    <th scope="col" class="num">Open</th><th scope="col" class="num">Close</th><th scope="col" class="num">Duration (min)</th></tr></thead>
+  <tbody>{% for zone, opening, closing in evaluation.schedule %}
+    <tr><th scope="row">{{ zone }}</th><td>{{ zones[zone].inlet_reference }}</td>
+      <td class="num">{{ time_of_day(opening) }}</td><td class="num">{{ time_of_day(closing) }}</td>
+      <td class="num">{{ closing - opening }}</td></tr>
+  {% endfor %}</tbody>
+</table>
+</div>
+<div class="signoff">
+  <p><strong>Approved by</strong> {{ approval.name if approval and approval.decision == "approved" else "________________" }}</p>
+  <p><strong>Date</strong> {{ approval.time[:10] if approval and approval.decision == "approved" else "________________" }}</p>
+  <p><strong>Signature</strong> ________________</p>
+</div>
+{% if approval %}
+  <p>Decision {{ approval.decision }}. {{ approval.reason }}</p>
+{% endif %}
+<form method="post" class="review-form">
+  <h2>Record simulation review</h2>
+  <label for="name">Reviewer name</label><input id="name" name="name" maxlength="120" required>
+  <label for="decision">Decision</label>
+  <select id="decision" name="decision" required>
+    <option value="">Select a decision</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+  </select>
+  <label for="reason">Reason</label><textarea id="reason" name="reason" required rows="3" maxlength="1200"></textarea>
+  <button type="submit">Save review</button>
+</form>
+{% else %}
+<p>No schedule passed the limits for this run.</p>
+{% endif %}
+{% endblock %}

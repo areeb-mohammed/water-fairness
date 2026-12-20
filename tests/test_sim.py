@@ -25,3 +25,8 @@ def test_closed_supply_delivers_no_water(network: str) -> None:
     assert sum(result.demand_m3.values()) > 0
     assert result.total_supplied_m3 == 0
     assert not any(result.delivered_m3.values())
+
+
+def test_net3_uses_the_default_demand_pattern() -> None:
+    # Net3.inp sets 190 GPM at junction 101 and uses default pattern 1.
+    assert simulate("Net3", []).demand_m3["101"] == pytest.approx(1107.4638, abs=0.001)

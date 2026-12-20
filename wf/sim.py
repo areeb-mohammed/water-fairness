@@ -9,6 +9,7 @@ from typing import cast
 
 from epyt import epanet  # type: ignore[import-untyped]
 
+from wf.evaluation_budget import count_evaluation
 from wf.networks import load_zones, open_network
 from wf.types import DemandScenario, Schedule, SupplyResult
 
@@ -18,6 +19,7 @@ PRESSURE_HEAD_M = 15.0
 REFILL_FACTOR = 3.0
 METRES_PER_FOOT = 0.3048
 PSI_PER_METRE = 1.42233433
+KPA_PER_METRE = 9.80665
 FLOW_M3_PER_S = {
     "CFS": 0.028316846592,
     "GPM": 0.003785411784 / 60,
@@ -64,6 +66,7 @@ def simulate(
     network: str, schedule: Schedule, demand_scenario: DemandScenario | None = None
 ) -> SupplyResult:
     """Run one day from empty household storage and source initial conditions."""
+    count_evaluation()
     with open_network(network) as model:
         node_zones = {
             node: zone.id for zone in load_zones(network) for node in zone.demand_nodes
@@ -76,7 +79,16 @@ def simulate(
                 {
                     str(issue.message)
                     for issue in issues
-                    if "hydraulically" in str(issue.message).lower()
+                    if any(
+                        phrase in str(issue.message).lower()
+                        for phrase in (
+                            "hydraulically",
+                            "cannot deliver enough",
+                            "disconnected",
+                            "negative pressures",
+                            "cannot deliver flow",
+                        )
+                    )
                 }
             )
         )
@@ -96,10 +108,15 @@ def _simulate(
 ) -> SupplyResult:
     units = model.getFlowUnits()
     flow_conversion = FLOW_M3_PER_S[units]
-    pressure_conversion = 1 / PSI_PER_METRE if units in US_FLOW_UNITS else 1.0
+    pressure_conversion = {
+        "PSI": 1 / PSI_PER_METRE,
+        "KPA": 1 / KPA_PER_METRE,
+        "METERS": 1.0,
+    }[model.getOptionsPressureUnits()]
     node_ids = model.getNodeNameID()
     categories = model.getNodeBaseDemands()
     pattern_ids = model.getNodeDemandPatternIndex()
+    default_pattern = int(model.getOptionsDemandPattern())
     patterns = model.getPattern()
     lengths = model.getPatternLengths()
     pattern_step = model.getTimePatternStep()
@@ -139,14 +156,20 @@ def _simulate(
             (
                 category,
                 float(values[index - 1]) * factor,
-                int(pattern_ids[category][index - 1]),
+                int(pattern_ids[category][index - 1]) or default_pattern,
             )
             for category, values in categories.items()
             if values[index - 1] > 0
         ]
     capacity = {
-        index: sum(base for _, base, _ in values) * 21600 * multiplier
-        for index, values in base_categories.items()
+        index: sum(
+            float(values[index - 1])
+            for values in categories.values()
+            if values[index - 1] > 0
+        )
+        * 21600
+        * multiplier
+        for index in demand_nodes
     }
     total_supplied = 0.0
     model.setDemandModel("PDA", 0, PRESSURE_HEAD_M / pressure_conversion, 0.5)

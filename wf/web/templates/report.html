@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ run.network }} report · Water Fairness{% endblock %}
+{% block content %}
+<h1>Simulation report</h1>
+{% if message %}<p class="report-text">{{ message }}</p>{% endif %}
+{% if numbers %}
+<table class="report-table">
+  <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Value</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Equity (%)</th><td class="num">{{ "%.1f"|format(numbers.equity * 100) }}</td></tr>
+    <tr><th scope="row">Worst-served 10% (% of demand)</th><td class="num">{{ "%.1f"|format(numbers.worst_decile * 100) }}</td></tr>
+    <tr><th scope="row">Gini</th><td class="num">{{ "%.3f"|format(numbers.gini) }}</td></tr>
+    <tr><th scope="row">Total supplied (m³)</th><td class="num">{{ "%.1f"|format(numbers.supply_m3) }}</td></tr>
+    <tr><th scope="row">Valve operations</th><td class="num">{{ numbers.operations }}</td></tr>
+    <tr><th scope="row">Estimated model cost (USD)</th><td class="num">{{ "%.3f"|format(numbers.cost_usd) }}</td></tr>
+  </tbody>
+</table>
+{% else %}
+<p>No schedule passed the limits for this run.</p>
+{% endif %}
+{% endblock %}

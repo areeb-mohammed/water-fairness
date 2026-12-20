@@ -1,0 +1,38 @@
+{% macro network_map(map, label, map_id) %}
+  {% if map.nodes %}
+    <figure class="network-map">
+    <svg viewBox="0 0 600 416" role="img" aria-labelledby="{{ map_id }}-title">
+      <title id="{{ map_id }}-title">{{ label }}. Node data are listed below.</title>
+      <rect width="600" height="416" fill="#f7f6f2"/>
+      {% for a, b, boundary in map.lines %}
+        <line x1="{{ a[0] }}" y1="{{ a[1] }}" x2="{{ b[0] }}" y2="{{ b[1] }}" class="{{ 'boundary' if boundary else 'pipe' }}"/>
+      {% endfor %}
+      {% for node, point, ratio, demand, color, worst in map.nodes %}
+        <circle cx="{{ point[0] }}" cy="{{ point[1] }}" r="{{ 3.6 if worst else 2.6 }}" fill="{{ color }}" {% if worst %}class="shortfall"{% endif %}>
+          <title>{{ node }} · demand {{ "%.2f"|format(demand) }} m³ · supply {{ "%.1f"|format(ratio * 100) }}%</title>
+        </circle>
+      {% endfor %}
+    </svg>
+    <figcaption>
+      <span>Supply (% of demand)</span>
+      <span class="legend">
+        {% for color in map.legend %}<span><span class="swatch" style="background: {{ color }}"></span>{{ loop.index0 * 25 }}%</span>{% endfor %}
+      </span>
+      <span class="outline-label">Outlined nodes are the lowest-served 10%.</span>
+    </figcaption>
+    </figure>
+    <details>
+      <summary>Demand nodes and supply</summary>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="{{ label }} node table">
+      <table>
+        <thead><tr><th scope="col">Node</th><th scope="col" class="num">Demand (m³)</th><th scope="col" class="num">Supply (%)</th></tr></thead>
+        <tbody>{% for node, point, ratio, demand, color, worst in map.nodes %}
+          <tr><th scope="row">{{ node }}</th><td class="num">{{ "%.2f"|format(demand) }}</td><td class="num">{{ "%.1f"|format(ratio * 100) }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+      </div>
+    </details>
+  {% else %}
+    <p>No node-level results are available for this run.</p>
+  {% endif %}
+{% endmacro %}

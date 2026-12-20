@@ -8,3 +8,9 @@ Project stages and their evidence.
 | Design | [Supply zone assumptions](assumptions.md#supply-zones) and [zone checks](../tests/test_zones.py) | Simulated withdrawals grouped and checked |
 | Spec and metric | [Metrics and limits](metrics.md) and [property checks](../tests/test_score.py) | Published objective checked locally |
 | Review | [Score and limits review](reviews/d2-02-score-review.md) | Human sign-off pending |
+| Discovery | [Live Net1 run](../runs/summary/reference/log.md) and [usage ledger](../runs/summary/reference/usage.csv) | Recorded and rescored after review |
+| Testing | [Test suite](../tests/), [screen checks](screens/axe.json), and [print sample](screens/schedule-a4.pdf) | Local checks recorded |
+| Hydraulic review | [Metric and hydraulics findings](reviews/d4-01-red-team.md) | Default demand pattern and replay validation fixed |
+| Deploy | [Docker build recipe](../Dockerfile) and [local demo](../scripts/demo.py) | Local demo verified and hosted deployment pending |
+| Operate | [Nightly workflow](../.github/workflows/nightly.yml) and [triage prompt](automation-triage.md) | Workflow supplied and scheduled execution pending |
+| Maintain | [Change log](../CHANGELOG.md), [judge review](reviews/d7-02-judge-review.md), and [result checks](../scripts/check_numbers.py) | Local evidence available and incident pending |

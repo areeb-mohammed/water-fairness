@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "map.html" import network_map %}
+{% block title %}{{ run.network }} run · Water Fairness{% endblock %}
+{% block content %}
+<h1>{{ run.network }} simulation</h1>
+<div class="split">
+  <section><h2>Network supply</h2>{{ network_map(map, run.network ~ ' supply map', 'network') }}</section>
+  <section>
+    <h2>Methods on {{ run.network }}</h2>
+    <div class="table-scroll" role="region" tabindex="0" aria-label="Benchmark method comparison">
+    <table>
+      <thead><tr><th scope="col">Method</th><th scope="col" class="num">Equity (%)</th><th scope="col" class="num">Worst 10% (%)</th></tr></thead>
+      <tbody>
+        {% for other in network_runs %}
+        <tr><th scope="row"><a href="/runs/{{ other.id }}">{{ methods[other.method] }}{% if other.method == 'bayes_opt' %} · seed {{ other.id[-1] }}{% endif %}</a></th>
+          <td class="num">{{ metric(other, 'equity') }}</td><td class="num">{{ metric(other, 'worst_decile') }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <p class="note">A dash marks an unavailable score.</p>
+  </section>
+</div>
+{% endblock %}

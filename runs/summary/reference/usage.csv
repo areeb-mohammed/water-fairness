@@ -1,0 +1,2 @@
+time,run_id,task_kind,model,effort,input_tokens,cached_tokens,output_tokens,cost_estimate,score_before,score_after
+2026-12-20T05:04:32.381889+00:00,reference,new_family,gpt-6.3-astra,high,172703,156330,1152,0.239596,0.68125,1.0

@@ -10,12 +10,14 @@ from io import BytesIO
 from pathlib import Path
 from shutil import copyfile
 from tempfile import NamedTemporaryFile, TemporaryDirectory
+from threading import RLock
 from urllib.request import urlopen
 from zipfile import ZipFile
 
 from epyt import epanet  # type: ignore[import-untyped]
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+_EPANET_LOCK = RLock()
 
 
 @dataclass(frozen=True)
@@ -87,21 +89,21 @@ def network_path(name: str) -> Path:
 
 def load_network(name: str) -> epanet:
     """Open a checked network in EPyT. The caller owns the model."""
-    return epanet(
-        str(network_path(name)), display_msg=False, display_warnings=False
-    )
+    return epanet(str(network_path(name)), display_msg=False, display_warnings=False)
 
 
 @contextmanager
 def open_network(name: str) -> Iterator[epanet]:
     """Give a solver its own temporary files and close it after use."""
     source = network_path(name)
-    with TemporaryDirectory(dir=source.parent, prefix=".solver-") as directory:
+    # Some EPyT methods use EPANET's process-global project handle.
+    with (
+        _EPANET_LOCK,
+        TemporaryDirectory(dir=source.parent, prefix=".solver-") as directory,
+    ):
         private_copy = Path(directory) / source.name
         copyfile(source, private_copy)
-        model = epanet(
-            str(private_copy), display_msg=False, display_warnings=False
-        )
+        model = epanet(str(private_copy), display_msg=False, display_warnings=False)
         try:
             yield model
         finally:

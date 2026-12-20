@@ -1,0 +1,319 @@
+{
+  "network": "Net1",
+  "seed": 1,
+  "budget": 100,
+  "evaluations": 18,
+  "created_at": "2026-12-20T05:04:32.396832+00:00",
+  "usage": {
+    "input_tokens": 172703,
+    "cached_tokens": 156330,
+    "output_tokens": 1152,
+    "cost_usd": 0.239596
+  },
+  "best": {
+    "path": "candidate_001.py",
+    "parent": "longest_first.py",
+    "family": "family-1",
+    "idea": "The new strategy opens all four zones together at 00:00 and closes them at 19:00, relying on household storage for the remaining five hours. Tested on Net1 using the supplied Python interpreter, it achieved **equity 1.0**, up from 0.68125, with a worst-decile score of 1.0 and Gini of 0.0. Every zone received 100% of its demand, and all benchmark limits passed. Only `candidate_001.py` was edited.",
+    "params": {
+      "open_hours": 19.0
+    },
+    "evaluation": {
+      "schedule": [
+        [
+          "1",
+          0,
+          1140
+        ],
+        [
+          "2",
+          0,
+          1140
+        ],
+        [
+          "3",
+          0,
+          1140
+        ],
+        [
+          "4",
+          0,
+          1140
+        ]
+      ],
+      "result": {
+        "demand_m3": {
+          "11": 817.648945344,
+          "12": 817.648945344,
+          "13": 545.099296896,
+          "21": 817.648945344,
+          "22": 1090.198593792,
+          "23": 817.648945344,
+          "31": 545.099296896,
+          "32": 545.099296896
+        },
+        "delivered_m3": {
+          "11": 817.648945344,
+          "12": 817.648945344,
+          "13": 545.099296896,
+          "21": 817.648945344,
+          "22": 1090.198593792,
+          "23": 817.648945344,
+          "31": 545.099296896,
+          "32": 545.099296896
+        },
+        "minimum_pressure_m": {
+          "11": 75.82366078737631,
+          "12": 77.19884433100923,
+          "13": 71.98083025194103,
+          "21": 65.9100374866077,
+          "22": 67.74342959295105,
+          "23": 68.74946835031835,
+          "31": 54.21722525107942,
+          "32": 48.04082078408255
+        },
+        "total_supplied_m3": 7023.765599983336,
+        "valve_operations": 8,
+        "hydraulic_warnings": []
+      },
+      "score": {
+        "equity": 1.0,
+        "worst_decile": 1.0,
+        "gini": 0.0
+      },
+      "rejected": [],
+      "runtime_s": 0.05595469998661429
+    },
+    "evaluations": 15
+  },
+  "archive": [
+    {
+      "path": "longest_first.py",
+      "parent": null,
+      "family": "longest_first",
+      "idea": "Hand-written seed",
+      "params": {
+        "share": 0.575
+      },
+      "evaluation": {
+        "schedule": [
+          [
+            "1",
+            0,
+            828
+          ],
+          [
+            "2",
+            153,
+            981
+          ],
+          [
+            "3",
+            306,
+            1134
+          ],
+          [
+            "4",
+            459,
+            1287
+          ]
+        ],
+        "result": {
+          "demand_m3": {
+            "11": 817.648945344,
+            "12": 817.648945344,
+            "13": 545.099296896,
+            "21": 817.648945344,
+            "22": 1090.198593792,
+            "23": 817.648945344,
+            "31": 545.099296896,
+            "32": 545.099296896
+          },
+          "delivered_m3": {
+            "11": 674.5603799088001,
+            "12": 674.5603799088001,
+            "13": 371.34889601040004,
+            "21": 674.5603799088001,
+            "22": 897.9012276595805,
+            "23": 673.4259212645326,
+            "31": 429.26569630560004,
+            "32": 429.26569630560004
+          },
+          "minimum_pressure_m": {
+            "11": 82.19650548690518,
+            "12": 82.26411864651048,
+            "13": 81.52784057218251,
+            "21": 77.98267422286209,
+            "22": 79.6948239455038,
+            "23": 80.65692085412167,
+            "31": 58.08204816687025,
+            "32": 49.72649919036946
+          },
+          "total_supplied_m3": 5630.2685707423425,
+          "valve_operations": 8,
+          "hydraulic_warnings": []
+        },
+        "score": {
+          "equity": 0.68125,
+          "worst_decile": 0.68125,
+          "gini": 0.02559879097482588
+        },
+        "rejected": [],
+        "runtime_s": 0.08302989997901022
+      },
+      "evaluations": 1
+    },
+    {
+      "path": "rotation_by_distance.py",
+      "parent": null,
+      "family": "rotation_by_distance",
+      "idea": "Hand-written seed",
+      "params": {
+        "overlap": 0.3
+      },
+      "evaluation": {
+        "schedule": [
+          [
+            "2",
+            0,
+            468
+          ],
+          [
+            "3",
+            360,
+            828
+          ],
+          [
+            "4",
+            720,
+            1188
+          ],
+          [
+            "1",
+            1080,
+            1440
+          ]
+        ],
+        "result": {
+          "demand_m3": {
+            "11": 817.648945344,
+            "12": 817.648945344,
+            "13": 545.099296896,
+            "21": 817.648945344,
+            "22": 1090.198593792,
+            "23": 817.648945344,
+            "31": 545.099296896,
+            "32": 545.099296896
+          },
+          "delivered_m3": {
+            "11": 204.412236336,
+            "12": 204.412236336,
+            "13": 272.549648448,
+            "21": 204.412236336,
+            "22": 626.8641914304001,
+            "23": 470.14814357280005,
+            "31": 313.43209571520003,
+            "32": 313.43209571520003
+          },
+          "minimum_pressure_m": {
+            "11": 75.70256323154533,
+            "12": 79.22448738962657,
+            "13": 81.35262030469603,
+            "21": 78.5563052344727,
+            "22": 81.9353111042141,
+            "23": 83.28398041953055,
+            "31": 60.01808568552673,
+            "32": 51.621158849986244
+          },
+          "total_supplied_m3": 3378.595377378418,
+          "valve_operations": 8,
+          "hydraulic_warnings": []
+        },
+        "score": {
+          "equity": 0.25,
+          "worst_decile": 0.25,
+          "gini": 0.17429577464788734
+        },
+        "rejected": [],
+        "runtime_s": 0.08238360000541434
+      },
+      "evaluations": 1
+    },
+    {
+      "path": "candidate_001.py",
+      "parent": "longest_first.py",
+      "family": "family-1",
+      "idea": "The new strategy opens all four zones together at 00:00 and closes them at 19:00, relying on household storage for the remaining five hours. Tested on Net1 using the supplied Python interpreter, it achieved **equity 1.0**, up from 0.68125, with a worst-decile score of 1.0 and Gini of 0.0. Every zone received 100% of its demand, and all benchmark limits passed. Only `candidate_001.py` was edited.",
+      "params": {
+        "open_hours": 19.0
+      },
+      "evaluation": {
+        "schedule": [
+          [
+            "1",
+            0,
+            1140
+          ],
+          [
+            "2",
+            0,
+            1140
+          ],
+          [
+            "3",
+            0,
+            1140
+          ],
+          [
+            "4",
+            0,
+            1140
+          ]
+        ],
+        "result": {
+          "demand_m3": {
+            "11": 817.648945344,
+            "12": 817.648945344,
+            "13": 545.099296896,
+            "21": 817.648945344,
+            "22": 1090.198593792,
+            "23": 817.648945344,
+            "31": 545.099296896,
+            "32": 545.099296896
+          },
+          "delivered_m3": {
+            "11": 817.648945344,
+            "12": 817.648945344,
+            "13": 545.099296896,
+            "21": 817.648945344,
+            "22": 1090.198593792,
+            "23": 817.648945344,
+            "31": 545.099296896,
+            "32": 545.099296896
+          },
+          "minimum_pressure_m": {
+            "11": 75.82366078737631,
+            "12": 77.19884433100923,
+            "13": 71.98083025194103,
+            "21": 65.9100374866077,
+            "22": 67.74342959295105,
+            "23": 68.74946835031835,
+            "31": 54.21722525107942,
+            "32": 48.04082078408255
+          },
+          "total_supplied_m3": 7023.765599983336,
+          "valve_operations": 8,
+          "hydraulic_warnings": []
+        },
+        "score": {
+          "equity": 1.0,
+          "worst_decile": 1.0,
+          "gini": 0.0
+        },
+        "rejected": [],
+        "runtime_s": 0.05595469998661429
+      },
+      "evaluations": 15
+    }
+  ]
+}

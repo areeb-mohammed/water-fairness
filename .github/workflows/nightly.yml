@@ -1,0 +1,25 @@
+name: Nightly regression check
+
+"on":
+  schedule:
+    - cron: "30 20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - run: make setup
+      - run: .venv/bin/python -m scripts.nightly --open-issue
+        env:
+          GH_TOKEN: ${{ github.token }}

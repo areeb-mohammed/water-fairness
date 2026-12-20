@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Water Fairness, cite this repository and the benchmark datasets."
+title: "Water Fairness"
+type: software
+authors:
+  - family-names: Mohammed
+    given-names: Areeb
+repository-code: "https://github.com/areeb-mohammed/water-fairness"
+license: MIT
+keywords:
+  - intermittent water supply
+  - distribution equity
+  - hydraulic simulation
+  - EPANET
+references:
+  - type: data
+    title: "BattLeDIM 2020 dataset"
+    authors:
+      - name: "BattLeDIM Organising Team"
+    doi: "10.5281/zenodo.4017659"
+  - type: article
+    title: "Analyzing the role of consumer behavior in coping with intermittent supply in water distribution systems"
+    authors:
+      - family-names: Abhijith
+        given-names: Gopinathan R.
+    doi: "10.2166/hydro.2023.022"

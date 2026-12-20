@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\title{Replayable search for intermittent water supply schedules}
+\author{Areeb Mohammed}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Water Fairness evaluates virtual supply schedules on established water distribution benchmarks. A pressure-driven simulation accounts for household withdrawals and storage. Fixed schedules and Bayesian timing provide comparison points for schedule programs proposed by Codex. A recorded Net1 run can be replayed without model access. The experiments report uncertainty and rejection reasons separately from nominal scores.
+\end{abstract}
+\section{Problem and prior work}
+Intermittent service forces consumers to store water and allocate it across periods without access. Similar volumes can represent substantially different fractions of need. We quantify the lowest-served demand node and a demand-weighted average for the bottom decile.
+
+Abhijith et al. describe a detailed intermittent supply model with connection and household tank hydraulics. Kurian et al. optimise shortages under operational constraints. The Bayesian volume-driven flow-control study optimises valve schedules. Our narrower contribution is an inspectable proposal and replay loop over benchmark simulation outcomes.
+
+\clearpage
+\section{Method}
+EPANET evaluates pressure-driven withdrawals. Every demand junction has a virtual household storage volume calculated from nominal demand. A schedule enables and disables withdrawals by connected demand group. Input supply durations use minutes from midnight, and volumes use cubic metres. The graph boundary references do not establish physical isolation.
+
+Write $d_i$ for demand and $v_i$ for delivered consumption. The supply ratio is $r_i=\min(1,v_i/d_i)$ for positive-demand nodes. We rank by $\min_i r_i$, followed by the weighted ratio among the lowest-served tenth. Volume, minimum pressure, supply-window and operation limits apply before scoring.
+
+Fixed schedules open all zones together or rotate equal slots. Bayesian timing tunes interval endpoints. The Codex loop proposes a small Python program, runs its checks, then tunes bounded parameters. A shared ledger counts simulator calls from the loop and its candidate checks.
+
+\clearpage
+\section{Results}
+\input{headline.tex}
+
+Independent review found an inherited demand-pattern bug and a storage sensitivity issue. The reference archive preserves the original candidate and usage record. Reported replay values reflect the corrected model.
+
+[CHECK] Add the completed robustness table and acceptance counts from \texttt{runs/summary/robustness.csv}.
+
+[CHECK] Add the comparative fit and effort experiments when the live model runs are authorised and verified. The current record supports replay and inspection of one live Net1 run.
+
+[CHECK] No transfer conclusion is available. Ky8 remains held out from discovery. The required training archives on L-Town, Ky1 and Ky6 are prerequisites for that claim.
+
+\clearpage
+\section{Limitations and reproducibility}
+The simulations represent virtual supply controls and deterministic, pressurised pipes. They do not model free-surface filling, water quality or private pumps. Utility operations require site-specific hydraulic verification. Reported costs estimate API list prices from model usage rather than actual account billing.
+
+Source files and licences are recorded in the project manifest. L-Town comes from BattLeDIM. Kentucky models are fetched from the University of Kentucky archive. EPANET examples are fetched from the OpenWaterAnalytics release. The tracked results include fixed scores, Bayesian trial traces, the Codex candidate and its replay evidence.
+
+\paragraph{Repository.} \url{https://github.com/areeb-mohammed/water-fairness}. [CHECK] Confirm public archive access and add the archive DOI before submission.
+
+\begin{thebibliography}{9}
+\bibitem{abhijith} Abhijith et al. \emph{Analyzing the role of consumer behavior in coping with intermittent supply in water distribution systems}. \url{https://doi.org/10.2166/hydro.2023.022}.
+\bibitem{kurian} Kurian et al. \emph{Equitable supply in intermittently operated rural water networks in emerging economies}. \url{https://doi.org/10.2166/ws.2023.268}.
+\bibitem{battledim} BattLeDIM Organising Team. \emph{BattLeDIM dataset}. \url{https://doi.org/10.5281/zenodo.4017659}.
+\end{thebibliography}
+\end{document}

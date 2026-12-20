@@ -1,0 +1,12 @@
+.git
+.venv
+.agents
+.mypy_cache
+.pytest_cache
+.ruff_cache
+**/__pycache__
+data/inp
+runs/*
+!runs/summary
+docs/screens
+.env

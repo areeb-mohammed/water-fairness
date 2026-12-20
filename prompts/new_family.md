@@ -1,0 +1,1 @@
+Use the evolve-schedule skill. Write a different schedule strategy to the named candidate file and nowhere else. Test it on the supplied benchmark with the project Python interpreter, then explain the rule and test result in one paragraph.

@@ -3,7 +3,7 @@
 import tomllib
 from collections import Counter
 from dataclasses import dataclass
-from math import isfinite
+from math import fsum, isfinite
 from pathlib import Path
 
 from wf.types import Schedule, SupplyResult
@@ -59,4 +59,11 @@ def violations(result: SupplyResult, schedule: Schedule, limits: Limits) -> list
         problems.append("supply outside daily window")
     if result.hydraulic_warnings:
         problems.append("hydraulic solver reported instability or imbalance")
+    volumes = result.delivered_m3.values()
+    if any(not isfinite(volume) or volume < 0 for volume in volumes) or (
+        isfinite(result.total_supplied_m3)
+        and result.total_supplied_m3 >= 0
+        and fsum(volumes) > result.total_supplied_m3 * 1.001
+    ):
+        problems.append("delivered water exceeds supply or is invalid")
     return problems

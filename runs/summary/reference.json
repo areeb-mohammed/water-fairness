@@ -1,0 +1,15 @@
+{
+  "network": "Net1",
+  "score": {
+    "equity": 1.0,
+    "worst_decile": 1.0,
+    "gini": 0.0
+  },
+  "evaluations": 18,
+  "usage": {
+    "input_tokens": 172703,
+    "cached_tokens": 156330,
+    "output_tokens": 1152,
+    "cost_usd": 0.239596
+  }
+}

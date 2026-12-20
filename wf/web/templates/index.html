@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Runs · Water Fairness{% endblock %}
+{% block content %}
+<h1>Simulation runs</h1>
+<p class="scroll-note">Scroll across the table for all measures.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Simulation runs table">
+<table>
+  <thead><tr><th scope="col">Network</th><th scope="col">Date</th><th scope="col">Method</th>
+    <th scope="col" class="num">Equity (%)</th><th scope="col" class="num">Worst 10% (%)</th>
+    <th scope="col" class="num">Evaluations</th><th scope="col" class="num">Est. cost (USD)</th></tr></thead>
+  <tbody>
+    {% for run in runs %}
+    <tr><td><a href="/runs/{{ run.id }}">{{ run.network }}<span class="sr">, {{ methods[run.method] }}, {{ run.id }}</span></a></td>
+      <td><time datetime="{{ run.date }}">{{ run.date }}</time></td><td>{{ methods[run.method] }}</td>
+      <td class="num">{{ metric(run, 'equity') }}</td><td class="num">{{ metric(run, 'worst_decile') }}</td>
+      <td class="num">{{ run.evaluations }}</td><td class="num">{{ "%.3f"|format(run.cost) }}</td></tr>
+    {% else %}
+    <tr><td colspan="7">No simulation runs recorded.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="note">Equity is the supply ratio of the lowest-served demand node. A dash marks an unavailable score.</p>
+{% endblock %}

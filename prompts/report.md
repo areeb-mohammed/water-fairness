@@ -1,0 +1,1 @@
+Write a short report for a city water engineer. Explain what changes, who gains, what it costs, and what the model excludes. Every numeric value must come from the supplied data. Return plain text only.
