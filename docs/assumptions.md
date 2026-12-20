@@ -17,3 +17,7 @@ The benchmark inputs describe pressurised networks operated continuously. The si
 NetworkX partitions the undirected benchmark graph by distance in links. The first seed is the demand node nearest a reservoir. Each subsequent seed is the demand node farthest from the nearest existing seed. Distance to a reservoir and node ID break ties. A nearest-seed cell defines each zone. Its closest boundary pipe to a reservoir is recorded as a map reference. If there is no boundary pipe, the closest boundary link is recorded instead.
 
 The meshed networks can have several feeds across a cell boundary. The simulator models a virtual shutoff that gates withdrawals in each cell while retaining the original distribution paths. Field isolation requires a separate hydraulic and topology review.
+
+## Fixed baseline results
+
+The full-day all-open and equal-slot rotation schedules satisfy the research limits on L-Town, Ky6, Net1 and Net3. The nominal runs on Ky1 and Ky8 include pressure or hydraulic convergence failures. [Rejected rows](../runs/summary/baselines-rejected.json) retain the reasons and have blank scores. A solver sensitivity check with additional hydraulic iterations resolved the convergence warnings on these four fixed schedules. It still found pressure below the configured 5 m floor on both Ky1 schedules and on Ky8 all-open.

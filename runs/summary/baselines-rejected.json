@@ -1,0 +1,17 @@
+{
+  "Ky1/all_open": [
+    "served-node pressure below minimum or unavailable",
+    "hydraulic solver reported instability or imbalance"
+  ],
+  "Ky1/rotation": [
+    "served-node pressure below minimum or unavailable",
+    "hydraulic solver reported instability or imbalance"
+  ],
+  "Ky8/all_open": [
+    "served-node pressure below minimum or unavailable",
+    "hydraulic solver reported instability or imbalance"
+  ],
+  "Ky8/rotation": [
+    "hydraulic solver reported instability or imbalance"
+  ]
+}

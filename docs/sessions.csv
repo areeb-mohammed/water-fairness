@@ -6,3 +6,5 @@ date,task_id,model,effort,outcome,notes
 2026-12-20,D2-01,GPT-6,high,passed locally,Published maximum-shortfall objective and rejection reasons tested
 2026-12-20,D2-02,GPT-6,xhigh,reviewed,Review and expected-failure case recorded
 2026-12-20,D2-02a,GPT-6,medium,passed locally,Operation count matches scheduled intervals
+2026-12-20,D2-03,GPT-6,low,blocked,Ky1 and Ky8 did not both pass the configured hydraulic limits
+2026-12-20,D2-03a,GPT-6,medium,passed locally,Fixed baseline results and rejection evidence saved
