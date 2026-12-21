@@ -2,8 +2,12 @@
 {% macro time_of_day(minute) %}{{ "%02d:%02d"|format(minute // 60, minute % 60) }}{% endmacro %}
 {% block title %}{{ run.network }} schedule · Water Fairness{% endblock %}
 {% block content %}
-<h1>Operator schedule</h1>
-<p>{{ run.data.idea or methods[run.method] ~ ' determines the opening and closing times for each zone.' }} Boundary links are references for field review.</p>
+<header class="page-heading">
+  <div><h1>Operator schedule</h1>
+    <p>{{ run.data.idea or methods[run.method] ~ ' determines the opening and closing times for each zone.' }} Boundary links are references for field review.</p>
+  </div>
+  {% if evaluation and evaluation.score %}<button class="review-link print-action" type="button" data-print hidden>Print A4 schedule</button>{% endif %}
+</header>
 {% if evaluation and evaluation.score %}
 <div class="table-scroll" role="region" aria-label="Operator schedule table" tabindex="0">
 <table class="schedule-table">
@@ -24,6 +28,9 @@
 {% if approval %}
   <p>Decision {{ approval.decision }}. {{ approval.reason }}</p>
 {% endif %}
+{% if read_only %}
+<p>Schedule review is disabled on this server.</p>
+{% else %}
 <form method="post" class="review-form">
   <h2>Record simulation review</h2>
   <label for="name">Reviewer name</label><input id="name" name="name" maxlength="120" required>
@@ -34,6 +41,7 @@
   <label for="reason">Reason</label><textarea id="reason" name="reason" required rows="3" maxlength="1200"></textarea>
   <button type="submit">Save review</button>
 </form>
+{% endif %}
 {% else %}
 <p>No schedule passed the limits for this run.</p>
 {% endif %}

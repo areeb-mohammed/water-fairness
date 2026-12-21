@@ -19,7 +19,7 @@ dev = ["ruff", "mypy", "pytest", "pip-audit", "hypothesis", "httpx", "playwright
 include = ["wf", "wf.*"]
 
 [tool.setuptools.package-data]
-"wf.web" = ["templates/*.html", "static/*.css", "static/fonts/*"]
+"wf.web" = ["templates/*.html", "static/*.css", "static/*.js", "static/fonts/*"]
 
 [tool.ruff]
 target-version = "py311"

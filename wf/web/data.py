@@ -2,6 +2,7 @@
 
 import csv
 import json
+from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -35,6 +36,18 @@ class Run:
     evaluations: int
     cost: float
     data: dict[str, Any]
+
+
+@dataclass(frozen=True)
+class MapNode:
+    name: str
+    point: tuple[float, float]
+    ratio: float
+    demand: float
+    delivered: float
+    pressure: float | None
+    colour: str
+    worst: bool
 
 
 def runs() -> dict[str, Run]:
@@ -78,10 +91,26 @@ def runs() -> dict[str, Run]:
                 {
                     "evaluation": item["best"],
                     "budget": item["evaluations"],
+                    "rejected": [
+                        reason
+                        for reason, _ in Counter(
+                            reason
+                            for trial in item["trace"]
+                            for reason in trial["rejected"]
+                        ).most_common(3)
+                    ]
+                    if item["best"] is None
+                    else [],
                     "idea": "Bayesian timing chooses one opening and closing interval for each virtual supply zone.",
                 },
             )
     if (path := SUMMARY / "baselines.csv").exists():
+        reasons_file = SUMMARY / "baselines-rejected.json"
+        rejections = (
+            json.loads(reasons_file.read_text(encoding="utf-8"))
+            if reasons_file.exists()
+            else {}
+        )
         with path.open(newline="", encoding="utf-8") as source:
             for item in csv.DictReader(source):
                 if item["method"] == "bayes_opt":
@@ -94,7 +123,13 @@ def runs() -> dict[str, Run]:
                     REFERENCE_DATE,
                     1,
                     0,
-                    {"row": item, "budget": 1},
+                    {
+                        "row": item,
+                        "budget": 1,
+                        "rejected": rejections.get(
+                            f"{item['network']}/{item['method']}", []
+                        ),
+                    },
                 )
     return records
 
@@ -158,16 +193,23 @@ def network_map(network: str, evaluation: dict[str, Any] | None) -> dict[str, An
     return {
         "lines": [(points[a], points[b], boundary) for a, b, boundary in links],
         "nodes": [
-            (
+            MapNode(
                 node,
                 point,
                 ratios[node],
                 result.demand_m3[node],
+                result.delivered_m3[node],
+                result.minimum_pressure_m.get(node),
                 to_hex(scale(ratios[node])),
                 node in worst,
             )
             for node, point in points.items()
             if node in ratios
         ],
+        "initial_node": min(
+            (node for node in points if node in ratios),
+            key=lambda node: (ratios[node], node),
+            default=None,
+        ),
         "legend": [to_hex(scale(value / 4)) for value in range(5)],
     }

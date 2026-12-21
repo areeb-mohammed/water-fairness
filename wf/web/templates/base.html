@@ -5,32 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Water Fairness{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', path='site.css').path }}">
+  <script src="{{ url_for('static', path='site.js').path }}" defer></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header class="masthead">
-  <a class="brand" href="/">Water Fairness</a>
-  {% if run is defined %}
-    <nav aria-label="Run pages">
-      <a href="/runs/{{ run.id }}">Run</a>
-      <a href="/runs/{{ run.id }}/compare">Compare</a>
-      <a href="/runs/{{ run.id }}/schedule">Schedule</a>
-      <a href="/runs/{{ run.id }}/report">Report</a>
-    </nav>
-  {% endif %}
+  <a class="brand" href="{{ url_for('index').path }}">Water Fairness</a>
+  <nav aria-label="Workspace">
+    <a href="{{ url_for('index').path }}"{% if run is not defined %} aria-current="page"{% endif %}>Run library</a>
+  </nav>
 </header>
 <main id="content">
   {% if run is defined %}
+    {% set current = request.scope.route.name %}
     <dl class="metadata">
       <div><dt>Network</dt><dd>{{ run.network }}</dd></div>
       <div><dt>Run</dt><dd>{{ run.id }}</dd></div>
       <div><dt>Date</dt><dd><time datetime="{{ run.date }}">{{ run.date }}</time></dd></div>
       <div><dt>Budget</dt><dd>{{ run.data.budget }} evaluations</dd></div>
     </dl>
-    <p class="status">
-      {% if approval and approval.decision == 'approved' %}Simulation reviewed by {{ approval.name }}
-      {% else %}Not approved, simulation only{% endif %}
-    </p>
+    <div class="review-bar">
+      <nav class="run-tabs" aria-label="Run review">
+        {% for route, label in [('detail', 'Overview'), ('compare', 'Compare'), ('schedule', 'Schedule'), ('report', 'Report')] %}
+          <a href="{{ url_for(route, run_id=run.id).path }}"{% if current == route %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <p class="status{% if approval and approval.decision == 'approved' %} status-reviewed{% endif %}">
+        {% if approval and approval.decision == 'approved' %}Simulation reviewed by {{ approval.name }}
+        {% else %}Not approved, simulation only{% endif %}
+      </p>
+    </div>
   {% endif %}
   {% block content %}{% endblock %}
 </main>

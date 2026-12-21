@@ -1,24 +1,48 @@
 {% extends "base.html" %}
 {% from "map.html" import network_map %}
+{% from "scoring.html" import scoring_guide %}
 {% block title %}{{ run.network }} run · Water Fairness{% endblock %}
 {% block content %}
-<h1>{{ run.network }} simulation</h1>
+<header class="page-heading">
+  <div><h1>{{ run.network }} simulation</h1><p>{{ methods[run.method] }}</p></div>
+  <a class="review-link" href="{{ url_for('compare', run_id=run.id).path }}">Compare with rotation <span aria-hidden="true">→</span></a>
+</header>
+<dl class="metrics-strip">
+  <div><dt>Equity</dt><dd>{{ metric(run, 'equity') }}</dd></div>
+  <div><dt>Worst-served 10%</dt><dd>{{ metric(run, 'worst_decile') }}</dd></div>
+  <div><dt>Household withdrawals</dt><dd>{% if evaluation %}{{ "{:,.1f}".format(evaluation.result.total_supplied_m3) }} <small>m³</small>{% else %}—{% endif %}</dd></div>
+  <div><dt>Schedule outcome</dt><dd class="metric-status{% if outcome == 'rejected' %} rejected{% endif %}">{{ {'accepted':'Passed limits','rejected':'Rejected','unavailable':'Unavailable'}[outcome] }}</dd></div>
+</dl>
+{% if run.data.rejected %}
+<section class="rejection-summary" aria-labelledby="reasons-title">
+  <h2 id="reasons-title">{{ 'Common trial rejections' if run.method == 'bayes_opt' else 'Rejection reasons' }}</h2>
+  <ul>{% for reason in run.data.rejected %}<li>{{ reason | capitalize }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
 <div class="split">
-  <section><h2>Network supply</h2>{{ network_map(map, run.network ~ ' supply map', 'network') }}</section>
-  <section>
-    <h2>Methods on {{ run.network }}</h2>
-    <div class="table-scroll" role="region" tabindex="0" aria-label="Benchmark method comparison">
-    <table>
-      <thead><tr><th scope="col">Method</th><th scope="col" class="num">Equity (%)</th><th scope="col" class="num">Worst 10% (%)</th></tr></thead>
-      <tbody>
-        {% for other in network_runs %}
-        <tr><th scope="row"><a href="/runs/{{ other.id }}">{{ methods[other.method] }}{% if other.method == 'bayes_opt' %} · seed {{ other.id[-1] }}{% endif %}</a></th>
-          <td class="num">{{ metric(other, 'equity') }}</td><td class="num">{{ metric(other, 'worst_decile') }}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    </div>
-    <p class="note">A dash marks an unavailable score.</p>
+  <section aria-labelledby="network-title">
+    <h2 id="network-title">Network supply</h2>
+    {{ network_map(map, run.network ~ ' supply map', 'network') }}
   </section>
+  <div>
+    <section aria-labelledby="methods-title">
+      <h2 id="methods-title">Methods on {{ run.network }}</h2>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Benchmark method comparison">
+        <table>
+          <thead><tr><th scope="col">Method</th><th scope="col" class="num">Equity (%)</th><th scope="col" class="num">Worst 10% (%)</th></tr></thead>
+          <tbody>
+            {% for other in network_runs %}
+            <tr{% if other.id == run.id %} class="selected-run"{% endif %}><th scope="row"><a href="{{ url_for('detail', run_id=other.id).path }}"{% if other.id == run.id %} aria-current="page"{% endif %}>{{ methods[other.method] }}{% if other.method == 'bayes_opt' %} · seed {{ other.id[-1] }}{% endif %}</a></th>
+              <td class="num">{{ metric(other, 'equity') }}</td><td class="num">{{ metric(other, 'worst_decile') }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="scoring-guide run-guide" aria-labelledby="run-guide-title">
+      <h2 id="run-guide-title">Scoring and limits</h2>
+      {{ scoring_guide(limits) }}
+    </section>
+  </div>
 </div>
 {% endblock %}

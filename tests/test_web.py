@@ -31,7 +31,46 @@ def test_stylesheet_uses_browser_origin_and_keeps_mount_prefix() -> None:
     assert 'href="/water-fairness/static/site.css"' in page.text
     stylesheet = client.get("/water-fairness/static/site.css")
     assert stylesheet.headers["content-type"].startswith("text/css")
-    assert client.get("/water-fairness/static/fonts/plex-sans.woff2").content[:4] == b"wOF2"
+    assert (
+        client.get("/water-fairness/static/fonts/plex-sans.woff2").content[:4]
+        == b"wOF2"
+    )
+
+
+def test_run_filters_preserve_rejected_outcome() -> None:
+    client = TestClient(web.app)
+    page = client.get(
+        "/", params={"network": "Ky1", "method": "all_open", "status": "rejected"}
+    )
+    assert page.status_code == 200
+    assert "1 of " in page.text
+    assert 'href="/runs/ky1-all-open"' in page.text
+    assert 'href="/runs/net1-all-open"' not in page.text
+    no_matches = client.get("/", params={"network": "Ky1", "status": "accepted"})
+    assert "No runs match these filters." in no_matches.text
+
+
+def test_review_navigation_marks_current_page_and_exposes_node_data() -> None:
+    client = TestClient(web.app)
+    overview = client.get(RUN)
+    assert 'aria-current="page">Overview' in overview.text
+    assert "Inspect demand nodes" in overview.text
+    assert "Scoring and limits" in overview.text
+    compare = client.get(RUN + "/compare")
+    assert 'aria-current="page">Compare' in compare.text
+    assert "Equity change" in compare.text
+    assert compare.text.count("data-node-picker") == 2
+    rejected = client.get("/runs/ky1-all-open")
+    assert "Rejection reasons" in rejected.text
+    assert "Served-node pressure below minimum or unavailable" in rejected.text
+
+
+def test_read_only_schedule_explains_unavailable_review(monkeypatch) -> None:
+    monkeypatch.setenv("WF_READ_ONLY", "1")
+    client = TestClient(web.app)
+    page = client.get(RUN + "/schedule")
+    assert "Schedule review is disabled on this server." in page.text
+    assert "Save review" not in page.text
 
 
 def test_schedule_approval_records_human_form(tmp_path, monkeypatch) -> None:

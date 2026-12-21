@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
 from wf.codex_call import call
+from wf.limits import load_limits
 from wf.networks import load_zones
 from wf.router import route
 from wf.web import data
@@ -58,11 +59,18 @@ def _render(request: Request, template: str, **context: object) -> HTMLResponse:
     )
 
 
+def _outcome(run: Run) -> str:
+    if _metric(run, "equity") != "—":
+        return "accepted"
+    return "rejected" if run.data.get("rejected") else "unavailable"
+
+
 def _run_context(run_id: str) -> dict[str, Any]:
     run = _run(run_id)
     path = _approval_path(run_id)
     return {
         "run": run,
+        "outcome": _outcome(run),
         "approval": json.loads(path.read_text(encoding="utf-8"))
         if path.exists()
         else None,
@@ -70,9 +78,27 @@ def _run_context(run_id: str) -> dict[str, Any]:
 
 
 @app.get("/", response_class=HTMLResponse)
-def index(request: Request) -> HTMLResponse:
-    """List the recorded runs."""
-    return _render(request, "index.html", runs=data.runs().values())
+def index(
+    request: Request, network: str = "", method: str = "", status: str = ""
+) -> HTMLResponse:
+    """List recorded runs filtered by network, method, and outcome."""
+    records = list(data.runs().values())
+    filtered = [
+        run
+        for run in records
+        if (not network or run.network == network)
+        and (not method or run.method == method)
+        and (not status or _outcome(run) == status)
+    ]
+    return _render(
+        request,
+        "index.html",
+        runs=filtered,
+        networks=sorted({run.network for run in records}),
+        filters={"network": network, "method": method, "status": status},
+        classify=_outcome,
+        total=len(records),
+    )
 
 
 @app.get("/runs/{run_id}", response_class=HTMLResponse)
@@ -83,11 +109,14 @@ def detail(request: Request, run_id: str) -> HTMLResponse:
     network_runs = [
         entry for entry in data.runs().values() if entry.network == run.network
     ]
+    evaluation = _evaluation(run)
     return _render(
         request,
         "detail.html",
-        map=network_map(run.network, _evaluation(run)),
+        map=network_map(run.network, evaluation),
         network_runs=network_runs,
+        evaluation=evaluation,
+        limits=load_limits(run.network),
         **context,
     )
 
@@ -118,6 +147,7 @@ def schedule(request: Request, run_id: str) -> HTMLResponse:
         "schedule.html",
         evaluation=_evaluation(run),
         zones={zone.id: zone for zone in load_zones(run.network)},
+        read_only=os.environ.get("WF_READ_ONLY") == "1",
         **context,
     )
 
@@ -175,7 +205,9 @@ async def approve(request: Request, run_id: str) -> RedirectResponse:
         temporary.replace(destination)
     finally:
         temporary.unlink(missing_ok=True)
-    return RedirectResponse(f"/runs/{run_id}/schedule", status_code=303)
+    return RedirectResponse(
+        request.url_for("schedule", run_id=run_id).path, status_code=303
+    )
 
 
 @app.get("/runs/{run_id}/report", response_class=HTMLResponse)

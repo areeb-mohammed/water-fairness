@@ -1,5 +1,27 @@
 {% macro network_map(map, label, map_id) %}
   {% if map.nodes %}
+    {% set initial = map.nodes|selectattr('name', 'equalto', map.initial_node)|first %}
+    <div class="map-workspace" data-map>
+    <section class="node-inspector" aria-label="{{ label }} node inspector">
+      <div class="inspector-toolbar">
+        <h3>Inspect demand nodes</h3>
+        <div class="node-controls" data-node-controls hidden>
+          <span class="node-picker"><label for="{{ map_id }}-picker">Node</label><select data-node-picker id="{{ map_id }}-picker">
+            {% for node in map.nodes|sort(attribute='name') %}
+            <option value="{{ node.name }}"{% if node.name == initial.name %} selected{% endif %}>{{ node.name }}</option>
+            {% endfor %}
+          </select></span>
+          <label><input type="checkbox" data-worst-only> Lowest-served 10%</label>
+        </div>
+      </div>
+      <dl class="node-readout" aria-live="polite" aria-atomic="true">
+        <div><dt>Selected node</dt><dd data-node-value="name">{{ initial.name }}</dd></div>
+        <div><dt>Demand</dt><dd data-node-value="demand">{{ "%.2f"|format(initial.demand) }} m³</dd></div>
+        <div><dt>Delivered</dt><dd data-node-value="delivered">{{ "%.2f"|format(initial.delivered) }} m³</dd></div>
+        <div><dt>Supply</dt><dd data-node-value="ratio">{{ "%.1f"|format(initial.ratio * 100) }}%</dd></div>
+        <div><dt>Min. pressure</dt><dd data-node-value="pressure">{{ "%.1f m"|format(initial.pressure) if initial.pressure is not none else "—" }}</dd></div>
+      </dl>
+    </section>
     <figure class="network-map">
     <svg viewBox="0 0 600 416" role="img" aria-labelledby="{{ map_id }}-title">
       <title id="{{ map_id }}-title">{{ label }}. Node data are listed below.</title>
@@ -7,9 +29,13 @@
       {% for a, b, boundary in map.lines %}
         <line x1="{{ a[0] }}" y1="{{ a[1] }}" x2="{{ b[0] }}" y2="{{ b[1] }}" class="{{ 'boundary' if boundary else 'pipe' }}"/>
       {% endfor %}
-      {% for node, point, ratio, demand, color, worst in map.nodes %}
-        <circle cx="{{ point[0] }}" cy="{{ point[1] }}" r="{{ 3.6 if worst else 2.6 }}" fill="{{ color }}" {% if worst %}class="shortfall"{% endif %}>
-          <title>{{ node }} · demand {{ "%.2f"|format(demand) }} m³ · supply {{ "%.1f"|format(ratio * 100) }}%</title>
+      {% for node in map.nodes %}
+        <circle cx="{{ node.point[0] }}" cy="{{ node.point[1] }}" r="{{ 3.6 if node.worst else 2.6 }}"
+          fill="{{ node.colour }}" class="demand-node{% if node.worst %} shortfall{% endif %}{% if node.name == initial.name %} current-node{% endif %}"
+          data-node="{{ node.name }}" data-name="{{ node.name }}" data-worst="{{ 'true' if node.worst else 'false' }}"
+          data-demand="{{ "%.2f"|format(node.demand) }} m³" data-delivered="{{ "%.2f"|format(node.delivered) }} m³"
+          data-ratio="{{ "%.1f"|format(node.ratio * 100) }}%" data-pressure="{{ "%.1f m"|format(node.pressure) if node.pressure is not none else "—" }}">
+          <title>{{ node.name }} · demand {{ "%.2f"|format(node.demand) }} m³ · supply {{ "%.1f"|format(node.ratio * 100) }}%</title>
         </circle>
       {% endfor %}
     </svg>
@@ -26,12 +52,13 @@
       <div class="table-scroll" role="region" tabindex="0" aria-label="{{ label }} node table">
       <table>
         <thead><tr><th scope="col">Node</th><th scope="col" class="num">Demand (m³)</th><th scope="col" class="num">Supply (%)</th></tr></thead>
-        <tbody>{% for node, point, ratio, demand, color, worst in map.nodes %}
-          <tr><th scope="row">{{ node }}</th><td class="num">{{ "%.2f"|format(demand) }}</td><td class="num">{{ "%.1f"|format(ratio * 100) }}</td></tr>
+        <tbody>{% for node in map.nodes %}
+          <tr data-worst="{{ 'true' if node.worst else 'false' }}"><th scope="row">{{ node.name }}</th><td class="num">{{ "%.2f"|format(node.demand) }}</td><td class="num">{{ "%.1f"|format(node.ratio * 100) }}</td></tr>
         {% endfor %}</tbody>
       </table>
       </div>
     </details>
+    </div>
   {% else %}
     <p>No node-level results are available for this run.</p>
   {% endif %}

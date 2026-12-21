@@ -1,0 +1,22 @@
+{% macro scoring_guide(limits=none) %}
+<details open>
+  <summary>Equity</summary>
+  <p>The share of daily demand met at the lowest-served demand node. Higher is better. At 65% equity, every demand node received at least 65% of its daily demand.</p>
+</details>
+<details>
+  <summary>Worst-served 10%</summary>
+  <p>The demand-weighted average supply ratio for the lowest-served tenth of demand nodes. This breaks ties on equity.</p>
+</details>
+<details>
+  <summary>Limits and rejected runs</summary>
+  <p>Schedules must pass the volume, pressure, timing and operation limits. Solver warnings also invalidate a result. A dash means there is no accepted score.</p>
+  {% if limits %}
+  <dl class="guide-limits">
+    <div><dt>Daily volume</dt><dd>{{ "{:,.0f}".format(limits.volume_m3) }} m³</dd></div>
+    <div><dt>Minimum pressure</dt><dd>{{ limits.minimum_pressure_m }} m</dd></div>
+    <div><dt>Operations per zone</dt><dd>2 max.</dd></div>
+    <div><dt>Supply window</dt><dd>{{ "%02d:%02d"|format(limits.supply_window[0] // 60, limits.supply_window[0] % 60) }}–{{ "%02d:%02d"|format(limits.supply_window[1] // 60, limits.supply_window[1] % 60) }}</dd></div>
+  </dl>
+  {% endif %}
+</details>
+{% endmacro %}

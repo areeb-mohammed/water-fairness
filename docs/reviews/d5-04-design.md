@@ -10,3 +10,5 @@ Reviewed the run list, run detail, comparison, operator schedule and report at 1
 | Run and comparison maps | Fine pipes were difficult to see on the paper background. | Increase pipe contrast and retain darker boundary references. |
 
 The [accessibility report](../screens/axe.json) covers all ten screen captures. The [operator printout](../screens/schedule-a4.pdf) uses one black-and-white A4 page.
+
+The run library adds network, method and outcome filters beside the scoring guide. Run pages use persistent Overview, Compare, Schedule and Report tabs. The overview places demand-node details beside the review metrics. The comparison keeps the map scale fixed and links node selections where both maps have node data. Percentage-point changes and household withdrawal changes are reported separately.

@@ -2,8 +2,18 @@
 {% from "map.html" import network_map %}
 {% block title %}Compare {{ run.network }} · Water Fairness{% endblock %}
 {% block content %}
-<h1>Supply comparison</h1>
-<div class="split comparison">
+<header class="page-heading">
+  <div><h1>Supply comparison</h1><p>Compare daily demand served by rotation and the selected run.</p></div>
+  {% if proposal and proposal.score %}<a class="review-link" href="{{ url_for('schedule', run_id=run.id).path }}">Review schedule <span aria-hidden="true">→</span></a>{% endif %}
+</header>
+{% if today.score and proposal and proposal.score %}
+<dl class="metrics-strip comparison-metrics">
+  <div><dt>Equity change</dt><dd>{{ "%+.1f"|format((proposal.score.equity - today.score.equity) * 100) }} <small>pp</small></dd></div>
+  <div><dt>Worst-served 10% change</dt><dd>{{ "%+.1f"|format((proposal.score.worst_decile - today.score.worst_decile) * 100) }} <small>pp</small></dd></div>
+  <div><dt>Withdrawal change</dt><dd>{{ "{:+,.1f}".format(proposal.result.total_supplied_m3 - today.result.total_supplied_m3) }} <small>m³</small></dd></div>
+</dl>
+{% endif %}
+<div class="split comparison" data-map-sync>
   <section><h2>Today (rotation)</h2>{{ network_map(maps[0], 'Rotation supply', 'rotation-map') }}</section>
   <section><h2>Proposed</h2>{{ network_map(maps[1], 'Proposed supply', 'proposed-map') }}</section>
 </div>
