@@ -7,3 +7,5 @@ The Net1 replay reached full simulated service with lower household withdrawals 
 The [L-Town run](../runs/summary/d3-05.md) also reached full service with a shared cutoff. Its [program](../runs/summary/ltown-reference/candidates/candidate_001.py) aligns the ending interval to a specified storage reserve.
 
 Ky8 remains outside discovery. The required transfer experiment uses fixed programs trained on L-Town, Ky1 and Ky6 with three seeds each. The complete training matrix remains unavailable. There is no verified transfer result or associated robustness interval.
+
+The [Ky1 feasibility check](reviews/ky1-feasibility.md) records which schedule timings and household withdrawal assumptions were tested before attempting live training.
