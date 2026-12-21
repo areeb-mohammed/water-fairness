@@ -25,6 +25,15 @@ def test_pages_render_benchmark_evidence() -> None:
     assert "Not approved, simulation only" in client.get(RUN + "/schedule").text
 
 
+def test_stylesheet_uses_browser_origin_and_keeps_mount_prefix() -> None:
+    client = TestClient(web.app, base_url="http://backend", root_path="/water-fairness")
+    page = client.get("/water-fairness/")
+    assert 'href="/water-fairness/static/site.css"' in page.text
+    stylesheet = client.get("/water-fairness/static/site.css")
+    assert stylesheet.headers["content-type"].startswith("text/css")
+    assert client.get("/water-fairness/static/fonts/plex-sans.woff2").content[:4] == b"wOF2"
+
+
 def test_schedule_approval_records_human_form(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(data, "RUNS", tmp_path)
     client = TestClient(web.app)
