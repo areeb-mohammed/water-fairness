@@ -31,9 +31,9 @@ Independent review found an inherited demand-pattern bug and a storage sensitivi
 
 The robustness table in \texttt{runs/summary/robustness.csv} records acceptance counts and empirical equity intervals for schedules that passed the nominal limits. Intervals are conditional on acceptance. The table excludes benchmark and method pairs without an accepted nominal schedule.
 
-[CHECK] Complete the comparative fit and effort experiments. The two recorded discovery runs on Net1 and L-Town support replay. Neither run reached the mutation step.
+The fixed-program study used the archived L-Town winner on six networks without further model calls. Four nominal schedules passed. Lowest-node service reached 100\% on L-Town and Net1, 97.93\% on Ky6 and 68.05\% on Net3. Across 200 demand scenarios per network, 798 of 1,200 passed. Ky1 and Ky8 contributed no accepted draws. Two Net3 draws exceeded the volume limit. This design does not isolate the contribution of model effort or interactive testing.
 
-We applied the L-Town seed 1 program to Ky8 with its default five-hour reserve and no tuning. Minimum pressure at J-242 fell below 0.001 m against the 5 m research floor. All 200 additional demand draws failed pressure and 78 also raised solver warnings. No equity interval could be computed. This result covers one program. Three Ky1 training attempts had no accepted starting program. [CHECK] Complete the other five training runs before assessing transfer across programs.
+We applied the L-Town seed 1 program to Ky8 with its default five-hour reserve and no tuning. Minimum pressure at J-242 fell below 0.001 m against the 5 m research floor. All 200 additional demand draws failed pressure and 78 also raised solver warnings. No equity interval could be computed. This result covers one program. Three Ky1 training attempts had no accepted starting program.
 
 \clearpage
 \section{Limitations and reproducibility}

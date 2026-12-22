@@ -4,9 +4,13 @@
   "compare-desktop": [],
   "schedule-desktop": [],
   "report-desktop": [],
+  "fixed-desktop": [],
+  "scenario-desktop": [],
   "runs-mobile": [],
   "run-mobile": [],
   "compare-mobile": [],
   "schedule-mobile": [],
-  "report-mobile": []
+  "report-mobile": [],
+  "fixed-mobile": [],
+  "scenario-mobile": []
 }

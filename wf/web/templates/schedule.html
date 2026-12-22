@@ -44,5 +44,6 @@
 {% endif %}
 {% else %}
 <p>No schedule passed the limits for this run.</p>
+{% if run.data.rejected %}<p class="rejection-summary">{{ run.data.rejected|join('; ')|capitalize }}. Approval is disabled.</p>{% endif %}
 {% endif %}
 {% endblock %}

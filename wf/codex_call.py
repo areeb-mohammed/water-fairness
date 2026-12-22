@@ -58,6 +58,11 @@ def call(
     executable: tuple[str, ...] = ("codex",),
 ) -> CodexResult:
     """Call the configured Codex CLI without a shell."""
+    if (
+        Path(executable[0]).stem.lower() == "codex"
+        and os.getenv("WF_ALLOW_MODEL_CALLS") != "1"
+    ):
+        raise RuntimeError("Live model calls are disabled. Use the offline candidate.")
     output.parent.mkdir(parents=True, exist_ok=True)
     command = [
         *executable,

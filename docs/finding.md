@@ -1,4 +1,23 @@
-# Schedule finding and transfer
+# One program across six networks
+
+The [L-Town winner](../runs/summary/ltown-reference/candidates/candidate_001.py) opens every virtual zone at midnight and closes all zones at 19:00. The simulation then draws on household storage for five hours. The program ran with the same 300-minute reserve everywhere, without retraining, tuning or new model calls.
+
+| Network | Nominal equity (%) | Draws passed | Median equity (%) | Central 95% (%) |
+| --- | ---: | ---: | ---: | ---: |
+| L-Town | 100.00 | 200/200 | 89.22 | 87.35–90.84 |
+| Ky1 | Rejected | 0/200 | — | — |
+| Ky6 | 97.93 | 200/200 | 86.50 | 84.59–88.11 |
+| Ky8 | Rejected | 0/200 | — | — |
+| Net1 | 100.00 | 200/200 | 100.00 | 100.00–100.00 |
+| Net3 | 68.05 | 198/200 | 68.05 | 68.04–68.06 |
+
+[Network summaries](../runs/summary/single-candidate.csv) include nominal withdrawals, lowest-decile service, Gini, pressure and operations. [Individual draws](../runs/summary/single-draws.csv) retain all failures. Each network uses seed 1 and independent lognormal multipliers with log-space spread 0.20. The median and empirical percentiles use accepted draws only. Ky1 failed pressure and solver checks in every draw. Ky8 failed pressure in every draw. Net3 exceeded the volume limit twice.
+
+The fixed program matched all-open equity on L-Town and Net1 and used fewer household withdrawals on that day. It improved on the best recorded Bayesian equity on all four networks that passed, but fell short of all-open on Ky6 and Net3. See the [baseline table](../runs/summary/baselines.csv). L-Town is the source network. Earlier discovery also used Net1, so the Net1 result is a replay check. Only Ky8 was reserved as the original held-out network.
+
+Run `python -m scripts.single_candidate` to reproduce the study. Local replay evaluates a fixed rule. It cannot estimate the effect of model effort or interactive search.
+
+## Historical discovery
 
 In the recorded Net1 discovery, Codex proposed opening the virtual zones together and closing them at a shared cutoff. The program rounds the cutoff to 15-minute intervals and clips it to the supply window. Household storage supplies later demand after shutoff.
 
@@ -24,4 +43,4 @@ For the [200 additional demand draws](../runs/summary/ky8-ltown-sensitivity.csv)
 
 The [transfer register](../runs/summary/transfer-partial.csv) distinguishes rejected transfers, failed training and missing trials. All three Ky1 seeds stopped after the reference simulation and two starting schedules. Neither [starting schedule](../runs/summary/parent-checks.csv) cleared the pressure and solver checks. No model call occurred and there was no Ky1 winner to transfer. See the [Ky1 feasibility check](reviews/ky1-feasibility.md).
 
-L-Town seeds 2 and 3 and Ky6 seeds 1 through 3 still require live discovery. No conclusion about the full set of programs follows from this individual rejection.
+The original multi-program study has been retired. The single-program study above evaluates transfer of one rule and cannot establish how often independent searches discover a transferable rule.

@@ -6,7 +6,7 @@
     <div class="story" aria-live="polite">
       <p>When water runs for just a few hours a day, who gets enough? See how changing valve schedules affects the least-served neighborhoods.</p>
       <p hidden>We score each schedule by the share of daily demand met at its least-served node. A score of 100% means every node got enough.</p>
-      <p hidden>Codex found a shared closing time. In both recorded networks it matched all-open equity while drawing less water into household storage over one day.</p>
+      <p hidden>One shared closing time, 19:00, met all daily demand on L-Town. The same rule failed pressure checks on Ky1 and Ky8.</p>
     </div>
     <div class="chapters" hidden>
       {% for name in ['Challenge','Scoring','Finding'] %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>{% endfor %}
@@ -34,7 +34,10 @@
         {% for key in ['equity','worst_decile','volume'] %}
         <div class="bars"{% if not loop.first %} hidden{% endif %}>
         {% for entry in entries %}
-          {% if key == 'volume' %}
+          {% if classify(entry) != 'accepted' %}
+            {% set label = 'Rejected' %}
+            {% set scale = 0 %}
+          {% elif key == 'volume' %}
             {% set volume = entry.data.row.volume_used|float if entry.data.row else entry.data.evaluation.result.total_supplied_m3 %}
             {% set scale = volume / (entries[1].data.row.volume_used|float) * 100 %}
             {% set label = "{:,.1f} m³".format(volume) %}
@@ -44,10 +47,10 @@
           {% endif %}
           <a href="{{ url_for('detail', run_id=entry.id).path }}"><span>{{ methods[entry.method] }}</span><i><b style="width:{{ scale }}%"></b></i><strong>{{ label }}</strong></a>
         {% endfor %}
-        <p>{{ {'equity':'Daily demand met at the least-served node.', 'worst_decile':'Demand-weighted supply in the lowest tenth.', 'volume':'Household withdrawals relative to all open.'}[key] }}</p>
+        <p>{{ {'equity':'Daily demand met at the least-served node.', 'worst_decile':'Demand-weighted supply in the lowest tenth.', 'volume':'Withdrawals relative to all open.'}[key] }}</p>
         </div>
         {% endfor %}
-        <div class="chart-footer"><span>Simulation only · Best seed</span><a href="{{ url_for('detail', run_id=entries[0].id).path }}">Inspect map ↗</a></div>
+        <div class="chart-footer"><span>Simulation only · Fixed cutoff</span><a href="{{ url_for('detail', run_id=entries[0].id).path }}">Inspect map ↗</a></div>
       </div>
     {% endfor %}
     </div>
@@ -57,33 +60,35 @@
 <section class="evidence" id="research" aria-labelledby="study">
   <div>
     <p class="eyebrow">Research evidence</p>
-    <h2 id="study">Behind the results</h2>
-    <p>Compare recorded simulations under changing demand. Virtual zone controls and household storage represent a single day. These schedules require human review.</p>
-    <a href="{{ url_for('download_scenarios').path }}" download>Download scenario results (CSV) ↓</a>
+    <h2 id="study">One rule, six networks</h2>
+    <p>All zones open at 00:00 and close at 19:00. The same L-Town program runs locally on each network, with no tuning or new model calls.</p>
+    <p><a href="{{ url_for('fixed_summary').path }}">Download network results (CSV) ↓</a></p>
+    <p><a href="{{ url_for('fixed_draws').path }}">Download 1,200 scenarios (CSV) ↓</a></p>
   </div>
   <div>
-    <details open><summary>How often did schedules pass?</summary>
-      <p>Median equity includes only scenarios that passed all limits.</p>
+    <details open><summary>How often did the fixed schedule pass?</summary>
+      <p>Choose a network to replay demand scenarios. Median equity includes only draws that passed all limits.</p>
       <div class="table-scroll" role="region" tabindex="0" aria-label="Demand scenarios">
       <table>
-        <thead><tr><th scope="col">Network</th><th scope="col">Method</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Median (%)</th></tr></thead>
-        <tbody>{% for row in scenarios if row.network in benchmarks %}
-          <tr><th scope="row">{{ row.network }}</th><td>{{ methods[row.method] }}</td><td class="num">{{ row.accepted }}/{{ row.scenarios }}</td><td class="num">{{ "%.1f"|format(row.median|float * 100) if row.median else '—' }}</td></tr>
+        <thead><tr><th scope="col">Network</th><th scope="col" class="num">Nominal (%)</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Median (%)</th></tr></thead>
+        <tbody>{% for name, entries in benchmarks.items() %}
+          {% set fixed = entries[0] %}{% set row = fixed.data.row %}
+          <tr><th scope="row"><a href="{{ url_for('scenario', run_id=fixed.id).path }}">{{ name }}</a></th>
+            <td class="num">{{ metric(fixed, 'equity') if row.equity else 'Rejected' }}</td>
+            <td class="num">{{ row.accepted }}/{{ row.scenarios }}</td><td class="num">{{ "%.1f"|format(row.median|float * 100) if row.median else '—' }}</td></tr>
         {% endfor %}</tbody>
       </table>
       </div>
     </details>
     <details><summary>What did Codex contribute?</summary>
-      <p>Codex proposed schedule programs. The hydraulic simulator evaluated them. Fixed checks rejected invalid schedules before ranking. The shared cutoff used stored water to meet later demand. The difference in withdrawals does not establish recurring source savings.</p>
-      {% for name, entries in benchmarks.items() %}
-      <p>{{ name }} · {{ entries[0].evaluations }} evaluations · ${{ "%.3f"|format(entries[0].cost) }} estimated model cost · <a href="{{ url_for('report', run_id=entries[0].id).path }}">View report</a></p>
-      {% endfor %}
-      <p>The recorded L-Town call exceeded its token budget. Model effort, fit and transfer experiments remain incomplete.</p>
+      <p>Codex originally proposed a shared cutoff for L-Town. The simulator checked the program against hydraulic limits. Storage can cover later demand, depending on the network. Lower household withdrawals in one day do not establish recurring source savings.</p>
+      <p>The original L-Town discovery exceeded its token budget. This fixed replay measures transfer across networks. It cannot measure differences between model efforts or interactive and single-call discovery.</p>
+      <p><a href="{{ url_for('download_scenarios').path }}">Historical baseline and discovery results (CSV)</a></p>
     </details>
     <details><summary>How do I review a schedule?</summary>
       <p>Check the lowest-served nodes against rotation. Review the virtual zones, opening times and durations, then print the schedule or record a simulation review.</p>
       {% for name, entries in benchmarks.items() %}
-      <p><a href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare {{ name }}</a> · <a href="{{ url_for('schedule', run_id=entries[0].id).path }}">Review {{ name }} schedule</a></p>
+      <p><a href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare {{ name }}</a> · {% if entries[0].data.rejected %}<a href="{{ url_for('report', run_id=entries[0].id).path }}">View rejection</a>{% else %}<a href="{{ url_for('schedule', run_id=entries[0].id).path }}">Review {{ name }} schedule</a>{% endif %}</p>
       {% endfor %}
     </details>
   </div>

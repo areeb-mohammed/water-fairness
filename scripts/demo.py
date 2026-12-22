@@ -1,17 +1,13 @@
 """Verify the bundled evidence and start the local Water Fairness app."""
 
 import argparse
-import json
 import os
-from pathlib import Path
 
 import uvicorn
 
 from wf.baselines import all_open, evaluate, rotation
-from wf.discover import replay
+from wf.frozen import nominal
 from wf.networks import network_names, network_path
-
-REFERENCE = Path("runs/summary/reference")
 
 
 def main() -> int:
@@ -29,8 +25,10 @@ def main() -> int:
             f"L-Town {baseline.__name__} equity {evaluation.score.equity:.1%}",
             flush=True,
         )
-    result = replay(REFERENCE)
-    print(f"Reference replay {json.dumps(result)}", flush=True)
+    result = nominal("L-Town")
+    if not result.score or result.score.equity != 1.0:
+        raise ValueError("L-Town fixed replay changed")
+    print(f"Fixed L-Town replay {result.score}", flush=True)
     if not args.check:
         port = int(os.environ.get("PORT", "8000"))
         host = os.environ.get("WF_HOST", "127.0.0.1")

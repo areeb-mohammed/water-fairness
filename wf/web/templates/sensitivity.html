@@ -1,0 +1,10 @@
+{% set row = run.data.row %}
+<section class="scoring-guide sensitivity">
+  <h2>Fixed cutoff · {{ run.network }}</h2>
+  <p>Minimum nominal pressure was {{ "%.3f"|format(row.minimum_pressure_m|float) }} m at {{ row.node }}.</p>
+  <p><strong>{{ row.accepted }} of {{ row.scenarios }}</strong> demand scenarios passed.
+    {% if row.median %}Median equity was {{ "%.1f%%"|format(row.median|float*100) }} among accepted draws. The central 95% ranged from {{ "%.1f%%"|format(row.lower|float*100) }} to {{ "%.1f%%"|format(row.upper|float*100) }}.
+    {% else %}No equity interval is available.{% endif %}
+  </p>
+  <p><a href="{{ url_for('scenario', run_id=run.id).path }}">Replay a scenario</a> · <a href="{{ url_for('fixed_draws').path }}">Download all draws</a></p>
+</section>

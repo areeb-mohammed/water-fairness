@@ -2,7 +2,12 @@
 {% block title %}{{ run.network }} report · Water Fairness{% endblock %}
 {% block content %}
 <h1>Simulation report</h1>
-{% if message %}<p class="report-text">{{ message }}</p>{% endif %}
+<p>{{ run.network }} · {{ methods[run.method] }} · Generated locally</p>
+{% if run.method == 'frozen' %}
+<p>{{ run.data.idea }}</p>
+{% include "sensitivity.html" %}
+{% endif %}
+{% if run.data.rejected %}<p class="rejection-summary">{{ run.data.rejected|join('; ')|capitalize }}.</p>{% endif %}
 {% if numbers %}
 <table class="report-table">
   <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Value</th></tr></thead>
@@ -18,4 +23,5 @@
 {% else %}
 <p>No schedule passed the limits for this run.</p>
 {% endif %}
+<button type="button" class="review-link print-action" hidden data-print>Print report</button>
 {% endblock %}

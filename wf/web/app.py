@@ -1,10 +1,10 @@
 """Run tables, network comparisons, and operator review."""
 
 import json
-import logging
 import os
-import subprocess
+from dataclasses import asdict
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any
@@ -15,19 +15,17 @@ from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from wf.codex_call import call
+from wf.baselines import evaluate
+from wf.frozen import demand_samples, nominal
 from wf.limits import load_limits
 from wf.networks import load_zones
-from wf.router import route
 from wf.web import data
 from wf.web.data import METHODS, Run, fixed_evaluation, network_map
-from wf.web.report import unsupported_numbers
 
 ROOT = Path(__file__).resolve().parent
 app = FastAPI(title="Water Fairness")
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
 templates = Jinja2Templates(directory=ROOT / "templates")
-log = logging.getLogger(__name__)
 
 
 def _run(run_id: str) -> Run:
@@ -37,6 +35,8 @@ def _run(run_id: str) -> Run:
 
 
 def _evaluation(run: Run) -> dict[str, Any] | None:
+    if run.method == "frozen":
+        return asdict(nominal(run.network))
     if "evaluation" in run.data:
         value: dict[str, Any] | None = run.data["evaluation"]
         return value
@@ -94,7 +94,6 @@ def index(
         request,
         "index.html",
         benchmarks={} if network or method or status else data.showcase(records),
-        scenarios=data.scenario_results(),
         runs=filtered,
         networks=sorted({run.network for run in records}),
         filters={"network": network, "method": method, "status": status},
@@ -224,7 +223,7 @@ async def approve(request: Request, run_id: str) -> RedirectResponse:
 
 @app.get("/runs/{run_id}/report", response_class=HTMLResponse)
 def report(request: Request, run_id: str) -> HTMLResponse:
-    """Show verified figures and optionally a numerical-checked model report."""
+    """Render a local report from the verified figures."""
     context = _run_context(run_id)
     run = context["run"]
     evaluation = _evaluation(run)
@@ -236,26 +235,48 @@ def report(request: Request, run_id: str) -> HTMLResponse:
             "operations": evaluation["result"]["valve_operations"],
             "cost_usd": run.cost,
         }
-    message = ""
-    if numbers and os.environ.get("WF_ENABLE_REPORT_MODEL") == "1":
-        prompt = (data.RUNS.parent / "prompts/report.md").read_text(encoding="utf-8")
-        for attempt in range(2):
-            try:
-                reply = call(
-                    route("report"),
-                    prompt
-                    + "\n"
-                    + json.dumps(numbers)
-                    + "\nThe result is from a virtual-shutoff benchmark simulation.",
-                    data.RUNS / run_id / f"report-{attempt}.txt",
-                    read_only=True,
-                )
-            except (OSError, subprocess.TimeoutExpired, ValueError) as error:
-                log.warning("Report generation failed for %s: %s", run_id, error)
-                break
-            invalid = unsupported_numbers(reply.message, tuple(numbers.values()))
-            if reply.returncode == 0 and not invalid:
-                message = reply.message
-                break
-            log.warning("Report figures failed validation for %s: %s", run_id, invalid)
-    return _render(request, "report.html", numbers=numbers, message=message, **context)
+    return _render(request, "report.html", numbers=numbers, **context)
+
+
+@app.get("/evidence/fixed.csv")
+def fixed_summary() -> FileResponse:
+    """Export the fixed candidate's six nominal results and intervals."""
+    return FileResponse(
+        data.SUMMARY / "single-candidate.csv",
+        media_type="text/csv",
+        filename="single-candidate.csv",
+    )
+
+
+@app.get("/evidence/draws.csv")
+def fixed_draws() -> FileResponse:
+    """Export the outcome of every demand draw."""
+    return FileResponse(
+        data.SUMMARY / "single-draws.csv",
+        media_type="text/csv",
+        filename="single-draws.csv",
+    )
+
+
+@lru_cache(maxsize=8)
+def _scenario(network: str, draw: int) -> dict[str, Any]:
+    sample = demand_samples(network, draw)[-1]
+    return asdict(evaluate(network, nominal(network).schedule, sample))
+
+
+@app.get("/runs/{run_id}/scenarios", response_class=HTMLResponse)
+def scenario(request: Request, run_id: str, draw: int = 1) -> HTMLResponse:
+    """Inspect one seeded scenario separately from the nominal review."""
+    context = _run_context(run_id)
+    run = context["run"]
+    if run.method != "frozen" or not 1 <= draw <= int(run.data["row"]["scenarios"]):
+        raise HTTPException(404, "Scenario not found")
+    evaluation = _scenario(run.network, draw)
+    return _render(
+        request,
+        "scenario.html",
+        draw=draw,
+        evaluation=evaluation,
+        map=network_map(run.network, evaluation),
+        **context,
+    )

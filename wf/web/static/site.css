@@ -299,3 +299,10 @@ summary { cursor: pointer; color: var(--blue); }
   #explore .measures button { font-size: 12px; padding-inline: 4px; }
   .chart-footer { flex-wrap: wrap; }
 }
+
+.sensitivity { margin: 0 0 20px; }
+.run-filters input[type="number"] { font: inherit; padding: 6px; border: 1px solid var(--blue); border-radius: 3px; }
+.run-filters:has(#draw) { align-items: center; margin-bottom: 20px; }
+@media (max-width: 480px) {
+  .run-tabs:has(a:nth-child(5)) a { font-size: 13px; padding-inline: 5px; }
+}

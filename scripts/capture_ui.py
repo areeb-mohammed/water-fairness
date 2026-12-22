@@ -19,6 +19,8 @@ def check_review_flow(page: Page, base_url: str, run: str) -> None:
     action = page.get_by_role("link", name="Compare schedules")
     expect(action).to_have_count(1)
     assert "/runs/net1-codex-" in (action.get_attribute("href") or "")
+    page.get_by_label("Benchmark network").select_option("Ky8")
+    expect(page.locator(".bars:visible")).to_contain_text("Rejected")
     page.get_by_role("button", name="Pause motion").click()
     page.get_by_role("button", name="Resume motion").click()
     page.get_by_role("link", name="Run library", exact=True).click()
@@ -77,6 +79,8 @@ if __name__ == "__main__":
         "compare": run + "/compare",
         "schedule": run + "/schedule",
         "report": run + "/report",
+        "fixed": "/runs/net1-codex-fixed",
+        "scenario": "/runs/net1-codex-fixed/scenarios?draw=200",
     }
     summary = {}
     failed = False

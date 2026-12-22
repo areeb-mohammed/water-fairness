@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "map.html" import network_map %}
+{% block title %}{{ run.network }} demand replay · Water Fairness{% endblock %}
+{% block content %}
+<h1>{{ run.network }} demand scenarios</h1>
+<p>Keep the 19:00 cutoff fixed and change household demand. Each draw repeats the recorded simulation locally. Reviews apply only to the nominal schedule.</p>
+<form class="run-filters" method="get">
+  <label for="draw">Scenario 1–{{ run.data.row.scenarios }}</label>
+  <input type="number" id="draw" name="draw" min="1" max="{{ run.data.row.scenarios }}" value="{{ draw }}" required>
+  <button class="primary-action">Replay locally</button>
+  {% if draw > 1 %}<a href="?draw={{ draw-1 }}">Previous</a>{% endif %}
+  {% if draw < run.data.row.scenarios|int %}<a href="?draw={{ draw+1 }}">Next</a>{% endif %}
+</form>
+<div class="split">
+<section><h2>Scenario {{ draw }}</h2>{{ network_map(map, 'Scenario supply', 'draw-map') }}</section>
+<section>
+  <h2>{{ 'Passed limits' if evaluation.score else 'Rejected' }}</h2>
+  {% if evaluation.rejected %}<p class="rejection-summary">{{ evaluation.rejected|join('; ')|capitalize }}. Map values are diagnostic only.</p>{% endif %}
+  <table>
+    <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Nominal</th><th scope="col" class="num">Scenario {{ draw }}</th></tr></thead>
+    <tbody>
+      {% for key,label in [('equity','Equity (%)'),('worst_decile','Lowest 10% (%)')] %}
+      <tr><th scope="row">{{ label }}</th><td class="num">{{ metric(run,key) }}</td><td class="num">{{ "%.1f%%"|format(evaluation.score[key]*100) if evaluation.score else '—' }}</td></tr>
+      {% endfor %}
+      <tr><th scope="row">Withdrawals (m³)</th><td class="num">{{ "%.1f"|format(run.data.row.volume_used|float) }}</td><td class="num">{{ "%.1f"|format(evaluation.result.total_supplied_m3) }}</td></tr>
+    </tbody>
+  </table>
+  <p><a href="{{ url_for('fixed_draws').path }}">Download all 1,200 scenarios (CSV)</a></p>
+</section>
+</div>
+{% endblock %}

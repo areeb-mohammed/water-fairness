@@ -6,6 +6,8 @@
   <div><h1>Supply comparison</h1><p>Compare daily demand served by rotation and the selected run.</p></div>
   {% if proposal and proposal.score %}<a class="review-link" href="{{ url_for('schedule', run_id=run.id).path }}">Review schedule <span aria-hidden="true">→</span></a>{% endif %}
 </header>
+{% if not today.score %}<p class="rejection-summary">Rotation failed the limits. {{ today.rejected|join('; ')|capitalize }}.</p>{% endif %}
+{% if outcome == 'rejected' %}<p class="rejection-summary">Proposal rejected. {{ run.data.rejected|join('; ')|capitalize }}. Map values are diagnostic only.</p>{% endif %}
 {% if today.score and proposal and proposal.score %}
 <dl class="metrics-strip comparison-metrics">
   <div><dt>Equity change</dt><dd>{{ "%+.1f"|format((proposal.score.equity - today.score.equity) * 100) }} <small>pp</small></dd></div>

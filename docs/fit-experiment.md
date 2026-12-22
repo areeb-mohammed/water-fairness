@@ -12,4 +12,4 @@ The [partial results](../runs/summary/fit-partial.csv) cover seven of 18 planned
 
 The [L-Town archive](../runs/summary/ltown-reference/archive.json) reached the target in 18 evaluations. Its one proposal passed on the first check. The [usage ledger](../runs/summary/ltown-reference/usage.csv) records 328,268 input and 2,048 output tokens at an estimated $0.753. This historical run exceeded the original token limit. No elapsed time was logged for the complete run. Bayesian acceptance counts individual timing trials, while loop acceptance counts first checks of proposed programs.
 
-Run `python -m scripts.experiments both --offline` to assemble the available evidence without calling a model. Five additional interactive trials and six read-only trials are outstanding. The effort study needs twelve separate runs.
+Run `python -m scripts.experiments both --offline` to assemble the available evidence without calling a model. The [single-program study](finding.md) replaces further live trials in the current scope. The eleven unrun fit trials are excluded from this comparison.

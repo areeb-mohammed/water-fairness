@@ -27,16 +27,19 @@
       <div><dt>Network</dt><dd>{{ run.network }}</dd></div>
       <div><dt>Run</dt><dd>{{ run.id }}</dd></div>
       <div><dt>Date</dt><dd><time datetime="{{ run.date }}">{{ run.date }}</time></dd></div>
-      <div><dt>Budget</dt><dd>{{ run.data.budget }} evaluations</dd></div>
+      {% if run.method == 'frozen' %}<div><dt>Local replay</dt><dd>00:00–19:00 · 0 model calls</dd></div>
+      {% else %}<div><dt>Budget</dt><dd>{{ run.data.budget }} evaluations</dd></div>{% endif %}
     </dl>
     <div class="review-bar">
       <nav class="run-tabs" aria-label="Run review">
         {% for route, label in [('detail', 'Overview'), ('compare', 'Compare'), ('schedule', 'Schedule'), ('report', 'Report')] %}
           <a href="{{ url_for(route, run_id=run.id).path }}"{% if current == route %} aria-current="page"{% endif %}>{{ label }}</a>
         {% endfor %}
+        {% if run.method == 'frozen' %}<a href="{{ url_for('scenario', run_id=run.id).path }}"{% if current == 'scenario' %} aria-current="page"{% endif %}>Scenarios</a>{% endif %}
       </nav>
       <p class="status{% if approval and approval.decision == 'approved' %} status-reviewed{% endif %}">
-        {% if approval and approval.decision == 'approved' %}Simulation reviewed by {{ approval.name }}
+        {% if current == 'scenario' %}Demand scenario · Simulation only
+        {% elif approval and approval.decision == 'approved' %}Simulation reviewed by {{ approval.name }}
         {% else %}Not approved, simulation only{% endif %}
       </p>
     </div>

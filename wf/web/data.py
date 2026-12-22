@@ -22,7 +22,8 @@ METHODS = {
     "all_open": "All open",
     "rotation": "Rotation",
     "bayes_opt": "Bayesian timing",
-    "codex": "Codex discovery",
+    "codex": "Prior discovery",
+    "frozen": "Fixed cutoff",
 }
 REFERENCE_DATE = "2026-12-20"
 
@@ -53,6 +54,26 @@ class MapNode:
 def runs() -> dict[str, Run]:
     """Return fixed, Bayesian, and archived discovery alternatives."""
     records: dict[str, Run] = {}
+    with (SUMMARY / "single-candidate.csv").open(encoding="utf-8") as source:
+        for row in csv.DictReader(source):
+            network = row["network"]
+            run_id = f"{network.lower()}-codex-fixed"
+            records[run_id] = Run(
+                run_id,
+                network,
+                "frozen",
+                "2026-12-22",
+                1,
+                0,
+                {
+                    "row": row,
+                    "budget": 1,
+                    "rejected": row["rejections"].split("; ")
+                    if row["rejections"]
+                    else [],
+                    "idea": "Open all virtual zones at 00:00 and close at 19:00. Household storage covers later demand where available.",
+                },
+            )
     seen_archives: set[tuple[str, str]] = set()
     for path in sorted(
         {
@@ -141,34 +162,29 @@ def runs() -> dict[str, Run]:
 
 
 def showcase(records: list[Run]) -> dict[str, list[Run]]:
-    """Group accepted benchmarks by network, using the best seed per method."""
+    """Compare one fixed schedule with the best available baseline per method."""
     groups: dict[str, list[Run]] = {}
-    for network in ("L-Town", "Net1"):
-        best: dict[str, Run] = {}
-        ranks: dict[str, tuple[float, float]] = {}
-        for run in records:
-            if run.network != network:
-                continue
-            score = (run.data.get("evaluation") or {}).get("score") or run.data.get(
-                "row"
-            )
-            if not score or score.get("equity") in ("", None):
-                continue
-            rank = float(score["equity"]), float(score["worst_decile"])
-            if run.method not in ranks or rank > ranks[run.method]:
-                best[run.method] = run
-                ranks[run.method] = rank
-        if best.keys() == METHODS.keys():
-            groups[network] = [
-                best[key] for key in ("codex", "all_open", "bayes_opt", "rotation")
+    order = ("frozen", "all_open", "bayes_opt", "rotation")
+    for run in records:
+        if run.method != "frozen":
+            continue
+        entries = []
+        for method in order:
+            choices = [
+                r for r in records if r.network == run.network and r.method == method
             ]
+            if choices:
+                entries.append(max(choices, key=_rank))
+        if len(entries) == len(order):
+            groups[run.network] = entries
     return groups
 
 
-def scenario_results() -> list[dict[str, str]]:
-    """Read sensitivity results independently of the nominal ranking."""
-    with (SUMMARY / "robustness.csv").open(encoding="utf-8") as source:
-        return list(csv.DictReader(source))
+def _rank(run: Run) -> tuple[float, float]:
+    values = (run.data.get("evaluation") or {}).get("score") or run.data.get("row", {})
+    if values.get("equity") in (None, ""):
+        return -1.0, -1.0
+    return float(values["equity"]), float(values["worst_decile"])
 
 
 @lru_cache(maxsize=12)

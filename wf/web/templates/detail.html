@@ -25,6 +25,7 @@
     {{ network_map(map, run.network ~ ' supply map', 'network') }}
   </section>
   <div>
+    {% if run.method == 'frozen' %}{% include "sensitivity.html" %}{% endif %}
     <section aria-labelledby="methods-title">
       <h2 id="methods-title">Methods on {{ run.network }}</h2>
       <div class="table-scroll" role="region" tabindex="0" aria-label="Benchmark method comparison">
