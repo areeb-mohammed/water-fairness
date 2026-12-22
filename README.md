@@ -1,8 +1,8 @@
 # Water Fairness
 
-[Download v0.3.0](https://github.com/areeb-mohammed/water-fairness/archive/refs/tags/v0.3.0.zip) · [Codex Evidence Pack](CODEX_EVIDENCE.md) · [PDF](docs/Codex-Evidence-Pack.pdf) · [Release notes](https://github.com/areeb-mohammed/water-fairness/releases/tag/v0.3.0) · [AGENTS.md](AGENTS.md)
+[Download v0.3.1](https://github.com/areeb-mohammed/water-fairness/archive/refs/tags/v0.3.1.zip) · [Codex Evidence Pack](CODEX_EVIDENCE.md) · [PDF](docs/Codex-Evidence-Pack.pdf) · [Release notes](https://github.com/areeb-mohammed/water-fairness/releases/tag/v0.3.1) · [AGENTS.md](AGENTS.md)
 
-Extract the ZIP and run `python run_demo.py` with Python 3.11. On Windows, use `py -3.11 run_demo.py`. The first launch downloads dependencies and verified network inputs. Open [the local demo](http://127.0.0.1:8000/). No API key or model account is required.
+Extract the entire ZIP into a writable folder. On Windows, double-click **Start Water Fairness.cmd**. On macOS or Linux, run `python3.11 run_demo.py` in the extracted folder. Use Python 3.11. The first launch downloads dependencies and verified network inputs. Keep the terminal open. Your browser opens once the app responds. If port 8000 is busy, use the URL printed by the launcher. No API key or model account is required.
 
 ![Closing-time slider and town impact](docs/screens/slider-desktop.png)
 
@@ -26,7 +26,7 @@ On Net1, discovery reached 100.0% equity in 18 hydraulic evaluations. Rotation r
 For the test suite, use Python 3.11 and GNU Make.
 
 ```sh
-git clone --branch v0.3.0 https://github.com/areeb-mohammed/water-fairness.git
+git clone --branch v0.3.1 https://github.com/areeb-mohammed/water-fairness.git
 cd water-fairness
 make setup demo
 ```

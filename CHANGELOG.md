@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 · 22 December 2026
+
+- Double-click the Windows launcher to start the app or open an existing instance.
+- Select an available port if another application uses port 8000. Print the working address and open the browser after startup.
+
 ## 0.3.0 · 22 December 2026
 
 - Replay the L-Town program locally on six networks and 1,200 demand draws.

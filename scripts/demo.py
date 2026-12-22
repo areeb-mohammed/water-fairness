@@ -16,6 +16,7 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     for network in network_names():
+        print(f"Checking {network} input...", flush=True)
         network_path(network)
     for baseline in (all_open, rotation):
         evaluation = evaluate("L-Town", baseline("L-Town"))
