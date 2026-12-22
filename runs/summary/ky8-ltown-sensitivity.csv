@@ -1,0 +1,202 @@
+scenario,minimum_pressure_m,node,equity,rejections
+nominal,3.423870825676593e-05,J-242,,served-node pressure below minimum or unavailable
+1,1.829669771174395e-05,J-242,,served-node pressure below minimum or unavailable
+2,-0.0007774287499675729,J-619,,served-node pressure below minimum or unavailable
+3,2.3439282377336256e-05,J-242,,served-node pressure below minimum or unavailable
+4,-0.0004706985188239144,J-522,,served-node pressure below minimum or unavailable
+5,1.610405565879906e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+6,4.1172431818697734e-05,J-242,,served-node pressure below minimum or unavailable
+7,6.11796787694579e-05,J-242,,served-node pressure below minimum or unavailable
+8,3.150203102521587e-05,J-242,,served-node pressure below minimum or unavailable
+9,-0.002771315785539983,J-300,,served-node pressure below minimum or unavailable
+10,6.4020742985097e-05,J-242,,served-node pressure below minimum or unavailable
+11,6.17237894017539e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+12,-0.0035022154620178527,J-1256,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+13,2.687067069259768e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+14,3.63783958863773e-05,J-242,,served-node pressure below minimum or unavailable
+15,3.52661036155307e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+16,2.1450722096100023e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+17,2.6106836354818718e-05,J-242,,served-node pressure below minimum or unavailable
+18,2.0945059595354212e-05,J-242,,served-node pressure below minimum or unavailable
+19,-0.0003562840410367748,J-164,,served-node pressure below minimum or unavailable
+20,1.3500739628621227e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+21,3.205843165698625e-05,J-242,,served-node pressure below minimum or unavailable
+22,2.4750235264035963e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+23,5.355877414638549e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+24,9.594687235013503e-05,J-242,,served-node pressure below minimum or unavailable
+25,-0.0068023257730208675,J-1169,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+26,3.2234468954348034e-05,J-242,,served-node pressure below minimum or unavailable
+27,6.886697752496642e-05,J-242,,served-node pressure below minimum or unavailable
+28,3.669874412241615e-05,J-242,,served-node pressure below minimum or unavailable
+29,-0.0021468727853332014,J-1123,,served-node pressure below minimum or unavailable
+30,5.255665193742431e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+31,-0.005163176709340117,J-987,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+32,2.3887119215622854e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+33,-0.0010676480152076086,J-734,,served-node pressure below minimum or unavailable
+34,3.78304727524731e-05,J-242,,served-node pressure below minimum or unavailable
+35,4.0918400982528055e-05,J-242,,served-node pressure below minimum or unavailable
+36,1.594238141909561e-05,J-242,,served-node pressure below minimum or unavailable
+37,3.286589101683281e-05,J-242,,served-node pressure below minimum or unavailable
+38,3.2177016723714685e-05,J-242,,served-node pressure below minimum or unavailable
+39,0.0001359775977473191,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+40,2.5784968813954102e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+41,5.902078242058481e-05,J-242,,served-node pressure below minimum or unavailable
+42,2.1869022011612426e-05,J-242,,served-node pressure below minimum or unavailable
+43,-0.0033881876754441433,J-1059,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+44,5.0570987031714606e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+45,2.689041398207586e-05,J-242,,served-node pressure below minimum or unavailable
+46,4.20465308551947e-05,J-242,,served-node pressure below minimum or unavailable
+47,3.501827788627565e-05,J-242,,served-node pressure below minimum or unavailable
+48,2.873316703957935e-05,J-242,,served-node pressure below minimum or unavailable
+49,2.623342718603306e-05,J-242,,served-node pressure below minimum or unavailable
+50,3.122377827540993e-05,J-242,,served-node pressure below minimum or unavailable
+51,3.989417467877864e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+52,2.576855316012965e-05,J-242,,served-node pressure below minimum or unavailable
+53,4.096970437679588e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+54,5.211407383772653e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+55,1.8747642218992327e-05,J-242,,served-node pressure below minimum or unavailable
+56,2.3634600011022246e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+57,2.4893666335945253e-05,J-242,,served-node pressure below minimum or unavailable
+58,1.542029303351642e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+59,3.362464310092695e-05,J-242,,served-node pressure below minimum or unavailable
+60,-0.0036782925989284035,J-1169,,served-node pressure below minimum or unavailable
+61,2.6964054226585022e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+62,4.2662327609294686e-05,J-242,,served-node pressure below minimum or unavailable
+63,1.364656859324794e-05,J-242,,served-node pressure below minimum or unavailable
+64,5.835876452590183e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+65,3.046553262625771e-05,J-242,,served-node pressure below minimum or unavailable
+66,3.3123308316957544e-05,J-242,,served-node pressure below minimum or unavailable
+67,2.7176992215396696e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+68,5.33548343299257e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+69,2.32924725147286e-05,J-536,,served-node pressure below minimum or unavailable
+70,4.353189430883669e-05,J-242,,served-node pressure below minimum or unavailable
+71,2.9425849825770807e-05,J-242,,served-node pressure below minimum or unavailable
+72,3.1652639149887924e-05,J-242,,served-node pressure below minimum or unavailable
+73,-0.0035313501015210107,J-1169,,served-node pressure below minimum or unavailable
+74,2.091800624999721e-05,J-242,,served-node pressure below minimum or unavailable
+75,2.2880538844521443e-05,J-242,,served-node pressure below minimum or unavailable
+76,6.986398934496823e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+77,3.465461155843703e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+78,2.6798943646757993e-05,J-242,,served-node pressure below minimum or unavailable
+79,2.4611073080601746e-05,J-242,,served-node pressure below minimum or unavailable
+80,-0.006082736517836577,J-1061,,served-node pressure below minimum or unavailable
+81,-0.002535267748218266,J-262,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+82,2.6391197016954483e-05,J-242,,served-node pressure below minimum or unavailable
+83,-0.0011044257913162387,J-261,,served-node pressure below minimum or unavailable
+84,-0.00040892728823376293,J-682,,served-node pressure below minimum or unavailable
+85,2.1606310164367622e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+86,1.555933372371962e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+87,4.946461595728489e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+88,-0.003296216634549356,J-536,,served-node pressure below minimum or unavailable
+89,2.5887483523409393e-05,J-242,,served-node pressure below minimum or unavailable
+90,6.188245700370872e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+91,-0.0013435634296379707,J-589,,served-node pressure below minimum or unavailable
+92,6.850689716575695e-05,J-242,,served-node pressure below minimum or unavailable
+93,9.420973911329638e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+94,1.6833118633861205e-05,J-242,,served-node pressure below minimum or unavailable
+95,-0.00035543994187620597,J-895,,served-node pressure below minimum or unavailable
+96,5.144500166238792e-05,J-242,,served-node pressure below minimum or unavailable
+97,3.0301949024513133e-05,J-242,,served-node pressure below minimum or unavailable
+98,3.8076247164438147e-05,J-242,,served-node pressure below minimum or unavailable
+99,8.672166367913197e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+100,4.326055260556139e-05,J-242,,served-node pressure below minimum or unavailable
+101,2.3455613625337054e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+102,-0.007723292713561203,J-1061,,served-node pressure below minimum or unavailable
+103,4.331371292794958e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+104,3.7517102064522924e-05,J-242,,served-node pressure below minimum or unavailable
+105,2.1843042922192833e-05,J-242,,served-node pressure below minimum or unavailable
+106,2.526458389136137e-05,J-242,,served-node pressure below minimum or unavailable
+107,3.04079397192516e-05,J-242,,served-node pressure below minimum or unavailable
+108,-0.01262620696104187,J-1169,,served-node pressure below minimum or unavailable
+109,5.837340509967733e-05,J-242,,served-node pressure below minimum or unavailable
+110,3.118983178778791e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+111,-0.011092637326002713,J-1169,,served-node pressure below minimum or unavailable
+112,4.3288672533599106e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+113,1.8408922927547718e-05,J-242,,served-node pressure below minimum or unavailable
+114,2.6228889733573635e-05,J-242,,served-node pressure below minimum or unavailable
+115,2.512502014082674e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+116,5.892140863087032e-05,J-242,,served-node pressure below minimum or unavailable
+117,5.49550306277719e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+118,-0.007780710117840165,J-1061,,served-node pressure below minimum or unavailable
+119,2.4006712036730667e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+120,2.1716989218947194e-05,J-242,,served-node pressure below minimum or unavailable
+121,3.584832475608229e-05,J-242,,served-node pressure below minimum or unavailable
+122,2.9112438213784912e-05,J-242,,served-node pressure below minimum or unavailable
+123,5.991733084842133e-05,J-242,,served-node pressure below minimum or unavailable
+124,2.2414227361863697e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+125,4.580308109619545e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+126,2.8691731453422273e-05,J-242,,served-node pressure below minimum or unavailable
+127,3.05167055751617e-05,J-242,,served-node pressure below minimum or unavailable
+128,-0.0028995327537753046,J-1220,,served-node pressure below minimum or unavailable
+129,2.0326720435535696e-05,J-242,,served-node pressure below minimum or unavailable
+130,4.748649642065935e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+131,3.792049795777994e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+132,6.63590605375347e-05,J-242,,served-node pressure below minimum or unavailable
+133,1.8596150390924147e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+134,0.00015630495506316054,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+135,-0.009865172275449271,J-1061,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+136,-0.0024531535068686135,J-1059,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+137,0.00014574785318793507,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+138,4.722854710807038e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+139,8.812161355474128e-05,J-242,,served-node pressure below minimum or unavailable
+140,2.4691747143748686e-05,J-242,,served-node pressure below minimum or unavailable
+141,0.00013849469194975896,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+142,5.1572352146015134e-05,J-242,,served-node pressure below minimum or unavailable
+143,0.00010071671194634152,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+144,5.867764461215956e-05,J-242,,served-node pressure below minimum or unavailable
+145,2.396644022783911e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+146,5.548214243873458e-05,J-242,,served-node pressure below minimum or unavailable
+147,2.39558536913512e-05,J-242,,served-node pressure below minimum or unavailable
+148,-0.0045087925387343915,J-1061,,served-node pressure below minimum or unavailable
+149,8.635483085403024e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+150,3.899392774121477e-05,J-242,,served-node pressure below minimum or unavailable
+151,-0.0005047719937287462,J-313,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+152,-0.00024306655037013722,J-437,,served-node pressure below minimum or unavailable
+153,-0.003167062014807831,J-822,,served-node pressure below minimum or unavailable
+154,3.620636914451516e-05,J-242,,served-node pressure below minimum or unavailable
+155,8.802552391889258e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+156,3.890022704595067e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+157,-0.00043005992826230155,J-411,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+158,3.320689565989664e-05,J-242,,served-node pressure below minimum or unavailable
+159,1.1086354524806283e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+160,-0.0020276106508959513,J-1186,,served-node pressure below minimum or unavailable
+161,2.6121615047214743e-05,J-242,,served-node pressure below minimum or unavailable
+162,-0.0026627660903865073,J-1256,,served-node pressure below minimum or unavailable
+163,3.4123934240863055e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+164,3.559106603659593e-05,J-242,,served-node pressure below minimum or unavailable
+165,-0.0032297330830951894,J-1171,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+166,3.934608929951423e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+167,-0.010628931333464544,J-1169,,served-node pressure below minimum or unavailable
+168,1.8516729626370847e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+169,-0.001359269992695664,J-295,,served-node pressure below minimum or unavailable
+170,-0.00010089126318965657,J-313,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+171,1.6609701534155362e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+172,-0.001891016041462222,J-757,,served-node pressure below minimum or unavailable
+173,2.2199102494893732e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+174,1.9155969458552483e-05,J-242,,served-node pressure below minimum or unavailable
+175,2.4717449995927233e-05,J-242,,served-node pressure below minimum or unavailable
+176,-0.004301551257541718,J-87,,served-node pressure below minimum or unavailable
+177,1.641629965689108e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+178,2.849056424038189e-05,J-242,,served-node pressure below minimum or unavailable
+179,-4.430557279551825e-06,J-734,,served-node pressure below minimum or unavailable
+180,2.1886430073302865e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+181,-0.0007397455704928793,J-859,,served-node pressure below minimum or unavailable
+182,3.8653759483130775e-05,J-242,,served-node pressure below minimum or unavailable
+183,-0.002289214111557569,J-895,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+184,-0.009961889849701928,J-1169,,served-node pressure below minimum or unavailable
+185,2.7453017163008637e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+186,6.407853283902497e-05,J-242,,served-node pressure below minimum or unavailable
+187,2.5222340055499005e-05,J-242,,served-node pressure below minimum or unavailable
+188,3.238413838395097e-05,J-242,,served-node pressure below minimum or unavailable
+189,7.468230346147404e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+190,-0.001048352741610373,J-1169,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+191,2.105046456483157e-05,J-242,,served-node pressure below minimum or unavailable
+192,4.479088134344051e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+193,4.027651771341473e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+194,4.4293480382403796e-05,J-242,,served-node pressure below minimum or unavailable
+195,4.264303448420932e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+196,2.8288742242770133e-05,J-242,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+197,1.4996491392953156e-05,J-242,,served-node pressure below minimum or unavailable
+198,6.426737680181197e-05,J-261,,served-node pressure below minimum or unavailable
+199,-0.011525937087400124,J-1169,,served-node pressure below minimum or unavailable
+200,-0.0012411807411218825,J-798,,served-node pressure below minimum or unavailable

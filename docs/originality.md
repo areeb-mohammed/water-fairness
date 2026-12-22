@@ -5,4 +5,4 @@ Prior work and the project's contribution.
 - [Kurian et al.](https://doi.org/10.2166/ws.2023.268) optimise the maximum relative shortfall. Water Fairness uses the complement of that objective and reports the lowest-served tenth and Gini separately.
 - [The 2024 Bayesian timing study](https://www.sciencedirect.com/science/article/abs/pii/S2210670724004402) optimises valve operation. Water Fairness compares timing search against Codex-generated schedule programs tuned within the same evaluation budget.
 
-The contribution is the tested loop and replayable evidence. Transfer to Ky8 remains open.
+The contribution is the tested loop and replayable evidence. The [first fixed L-Town program](finding.md) failed the Ky8 pressure check. The full transfer study remains open.

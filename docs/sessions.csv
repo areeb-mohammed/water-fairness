@@ -40,3 +40,6 @@ date,task_id,model,effort,outcome,notes
 2026-12-21,D5-04,GPT-6,medium,passed locally,Preview stylesheet origin and font loading verified
 2026-12-21,D5-04,GPT-6,medium,passed locally,Interactive run review and desktop and mobile evidence updated
 2026-12-22,D5-04,GPT-6,medium,passed locally,Animated reservoir landing page and benchmark comparisons with scenario export
+2026-12-22,D4-03,GPT-6,high,partial,Three Ky1 starts rejected and one frozen transfer checked on Ky8 with 200 demand draws
+2026-12-22,D4-04,GPT-6,medium,partial,Six baseline traces and historical L-Town seed verified
+2026-12-22,D4-05,GPT-6,medium,pending,No observed mutation in original run and no new model usage authorised

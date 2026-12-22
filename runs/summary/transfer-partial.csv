@@ -1,0 +1,10 @@
+training_network,seed,status,candidate,defaults,equity,worst_decile,rejected
+L-Town,1,rejected,candidate_001.py,"{""storage_minutes"": 300.0}",,,served-node pressure below minimum or unavailable
+L-Town,2,pending,,,,,
+L-Town,3,pending,,,,,
+Ky1,1,no accepted parent,,,,,
+Ky1,2,no accepted parent,,,,,
+Ky1,3,no accepted parent,,,,,
+Ky6,1,pending,,,,,
+Ky6,2,pending,,,,,
+Ky6,3,pending,,,,,

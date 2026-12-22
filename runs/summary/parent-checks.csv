@@ -1,0 +1,7 @@
+network,program,equity,worst_decile,rejections
+Ky1,longest_first.py,,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+Ky1,rotation_by_distance.py,,,served-node pressure below minimum or unavailable; hydraulic solver reported instability or imbalance
+Ky6,longest_first.py,0.6907415883959194,0.6907415883959196,
+Ky6,rotation_by_distance.py,0.33415315206823654,0.3341531520682367,
+L-Town,longest_first.py,0.7490487207923946,0.7500874627164872,
+L-Town,rotation_by_distance.py,0.18006326707762713,0.1832478828825675,

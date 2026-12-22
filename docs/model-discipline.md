@@ -11,4 +11,8 @@ The router raises effort after two consecutive failed attempts and checks the es
 
 The first live L-Town call exceeded the original token cap before post-call usage was available. Subsequent runs reserve a larger token estimate based on the measured call and record any overrun. The reservation estimates cached input. The reported token and cost checks stop further calls after an overrun.
 
-The experiment comparing fixed efforts and the routed setup still needs its live run matrix. There is no measured savings claim.
+## Effort comparison
+
+The [L-Town ledger](../runs/summary/ltown-reference/usage.csv) shows one high-effort new-family call. That program reached the target before the first mutation. No mutation effort was exercised, so this observation cannot distinguish low, medium and high mutation effort.
+
+The planned experiment assigns three seeds to each of four configurations. Three configurations override only mutation effort and one uses maximum effort for every task. The comparison with normal routing also requires the three routed L-Town runs from the fit study. Report how often a mutation actually ran before attributing any change to effort. The twelve override runs are outstanding. There is no measured savings claim.
