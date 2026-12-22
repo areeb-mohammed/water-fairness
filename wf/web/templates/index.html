@@ -47,7 +47,7 @@
         <tbody>
           {% for run in runs %}
           {% set state = classify(run) %}
-          <tr><th scope="row"><a href="{{ url_for('detail', run_id=run.id).path }}">{{ run.network }}<span class="sr">, {{ methods[run.method] }}, {{ run.id }}</span></a></th>
+          <tr data-network-name="{{ run.network }}" data-method="{{ run.method }}" data-status="{{ state }}"><th scope="row"><a href="{{ url_for('detail', run_id=run.id).path }}">{{ run.network }}<span class="sr">, {{ methods[run.method] }}, {{ run.id }}</span></a></th>
             <td>{{ methods[run.method] }}</td>
             <td class="run-outcome{% if state == 'rejected' %} rejected{% endif %}">{{ {'accepted':'Passed','rejected':'Rejected','unavailable':'Unavailable'}[state] }}</td>
             <td class="num">{{ metric(run, 'equity') }}</td><td class="num">{{ metric(run, 'worst_decile') }}</td>

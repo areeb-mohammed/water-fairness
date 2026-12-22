@@ -47,3 +47,4 @@ date,task_id,model,effort,outcome,notes
 2026-12-22,D5-04,GPT-6,medium,passed locally,Closing time slider with 288 local previews and interactive supply maps
 2026-12-22,D7-06,GPT-6,medium,verified locally,0.3.0 launcher in clean environment with publisher downloads and two-page Codex Evidence Pack
 2026-12-22,D7-06,GPT-6,medium,verified locally,Reproduced Windows port collision and tested launcher reuse plus alternate-port map
+2026-12-22,D6-03,GPT-6,medium,deployed,Verified 159 pages and 1488 map snapshots locally and tested Netlify on desktop and mobile layouts

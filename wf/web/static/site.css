@@ -307,6 +307,7 @@ summary { cursor: pointer; color: var(--blue); }
   .run-tabs:has(a:nth-child(5)) a { font-size: 13px; padding-inline: 5px; }
 }
 
+#scenario-results[hidden] { display: none; }
 #schedule-lab { padding: 38px var(--edge) 46px; }
 .lab-heading, .time-scale { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
 .lab-heading h2 { margin: 0; font: 400 clamp(34px, 4vw, 54px)/1.1 Georgia, serif; letter-spacing: -.045em; }

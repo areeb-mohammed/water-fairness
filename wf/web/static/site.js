@@ -119,9 +119,12 @@ if (lab) {
     request = controller;
     const url = pane.dataset.url.replace("/TOWN/1140", "/" + encodeURIComponent(name) + "/" + minutes);
     try {
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) throw new Error("Map unavailable");
-      const html = await response.text();
+      const html = window.recordedPreview
+        ? await window.recordedPreview(name, minutes, controller.signal)
+        : await fetch(url, { signal: controller.signal }).then(response => {
+          if (!response.ok) throw new Error("Map unavailable");
+          return response.text();
+        });
       if (controller.signal.aborted) return;
       const previous = pane.dataset.town === name ? pane.querySelector("select")?.value : null;
       pane.innerHTML = html;

@@ -14,6 +14,18 @@ Project stages and their evidence.
 | Testing | [Test suite](../tests/), [screen checks](screens/axe.json), and [print sample](screens/schedule-a4.pdf) | Local checks recorded |
 | Hydraulic review | [Metric and hydraulics findings](reviews/d4-01-red-team.md) | Default demand pattern and replay validation fixed |
 | Demand sensitivity | [Scenario outcomes](../runs/summary/robustness.csv) and [interval figure](../figures/robustness.png) | Accepted nominal schedules evaluated across demand scenarios |
-| Deploy | [Docker build recipe](../Dockerfile) and [local demo](../scripts/demo.py) | Local demo verified and hosted deployment pending |
+| Deploy | [Netlify demo](https://water-fairness-areeb.netlify.app/) and [local demo](../scripts/demo.py) | Public replay uses precomputed results. Reviews stay local. |
 | Operate | [Nightly workflow](../.github/workflows/nightly.yml) and [triage prompt](automation-triage.md) | Workflow supplied and scheduled execution pending |
 | Maintain | [Change log](../CHANGELOG.md), [judge review](reviews/d7-02-judge-review.md), and [result checks](../scripts/check_numbers.py) | Local evidence available and incident pending |
+
+## Rebuild the public demo
+
+With the local demo inputs installed, start with fresh output paths under `.venv` for `netlify-maps` and `netlify-site`. Run these commands from the repository root with the project environment active.
+
+```sh
+python -m scripts.netlify_maps
+python -m scripts.export_netlify
+python -m scripts.check_netlify
+```
+
+Publish only `.venv/netlify-site` on Netlify after the checks pass. Regenerate the maps whenever the results change.

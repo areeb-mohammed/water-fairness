@@ -3,15 +3,15 @@
 {% block title %}{{ run.network }} demand replay · Water Fairness{% endblock %}
 {% block content %}
 <h1>{{ run.network }} demand scenarios</h1>
-<p>Keep the 19:00 cutoff fixed and change household demand. Each draw repeats the recorded simulation locally. Reviews apply only to the nominal schedule.</p>
-<form class="run-filters" method="get">
+<p>Keep the 19:00 cutoff fixed and change household demand. {% if hosted %}Explore the recorded simulations for each draw.{% else %}Each draw repeats the recorded simulation locally.{% endif %} Reviews apply only to the nominal schedule.</p>
+<form class="run-filters" method="get" data-scenarios="{{ run.network }}">
   <label for="draw">Scenario 1–{{ run.data.row.scenarios }}</label>
   <input type="number" id="draw" name="draw" min="1" max="{{ run.data.row.scenarios }}" value="{{ draw }}" required>
-  <button class="primary-action">Replay locally</button>
+  <button class="primary-action">{{ 'Show scenario' if hosted else 'Replay locally' }}</button>
   {% if draw > 1 %}<a href="?draw={{ draw-1 }}">Previous</a>{% endif %}
   {% if draw < run.data.row.scenarios|int %}<a href="?draw={{ draw+1 }}">Next</a>{% endif %}
 </form>
-<div class="split">
+<div class="split" id="scenario-results">
 <section><h2>Scenario {{ draw }}</h2>{{ network_map(map, 'Scenario supply', 'draw-map') }}</section>
 <section>
   <h2>{{ 'Passed limits' if evaluation.score else 'Rejected' }}</h2>

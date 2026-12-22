@@ -62,7 +62,7 @@
   <div>
     <p class="eyebrow">Research evidence</p>
     <h2 id="study">One rule, six networks</h2>
-    <p>All zones open at 00:00 and close at 19:00. The same L-Town program runs locally on each network, with no tuning or new model calls.</p>
+    <p>All zones open at 00:00 and close at 19:00. The same L-Town program was tested on each network, with no tuning or new model calls.</p>
     <p><a href="{{ url_for('fixed_summary').path }}">Download network results (CSV) ↓</a></p>
     <p><a href="{{ url_for('fixed_draws').path }}">Download 1,200 scenarios (CSV) ↓</a></p>
   </div>
@@ -87,7 +87,7 @@
       <p><a href="{{ url_for('download_scenarios').path }}">Historical baseline and discovery results (CSV)</a></p>
     </details>
     <details><summary>How do I review a schedule?</summary>
-      <p>Check the lowest-served nodes against rotation. Review the virtual zones, opening times and durations, then print the schedule or record a simulation review.</p>
+      <p>Check the lowest-served nodes against rotation. Review the virtual zones, opening times and durations, then print the schedule. {% if hosted %}Saving a review requires the local app.{% else %}You can also record a simulation review.{% endif %}</p>
       {% for name, entries in benchmarks.items() %}
       <p><a href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare {{ name }}</a> · {% if entries[0].data.rejected %}<a href="{{ url_for('report', run_id=entries[0].id).path }}">View rejection</a>{% else %}<a href="{{ url_for('schedule', run_id=entries[0].id).path }}">Review {{ name }} schedule</a>{% endif %}</p>
       {% endfor %}
