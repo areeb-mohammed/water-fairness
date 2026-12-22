@@ -306,3 +306,39 @@ summary { cursor: pointer; color: var(--blue); }
 @media (max-width: 480px) {
   .run-tabs:has(a:nth-child(5)) a { font-size: 13px; padding-inline: 5px; }
 }
+
+#schedule-lab { padding: 38px var(--edge) 46px; }
+.lab-heading, .time-scale { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.lab-heading h2 { margin: 0; font: 400 clamp(34px, 4vw, 54px)/1.1 Georgia, serif; letter-spacing: -.045em; }
+#schedule-lab > p { max-width: 92ch; }
+#schedule-lab button { cursor: pointer; border-radius: 22px; color: var(--teal); background: transparent; border-color: var(--teal); padding: 7px 14px; font-weight: 600; }
+#schedule-lab button:hover { text-decoration: underline; }
+.cutoff-control { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; margin: 22px 0; background: var(--deep); color: white; border-radius: 20px; padding: 15px 25px; }
+.cutoff-control label { display: flex; align-items: center; gap: 16px; font-weight: 600; }
+.cutoff-control output { font: 30px var(--mono); color: #aae8d1; }
+#cutoff { display: block; width: 100%; height: 36px; margin: 0; cursor: pointer; accent-color: #aae8d1; appearance: none; background: linear-gradient(to right, #aae8d1 var(--elapsed,79%), #829ca1 var(--elapsed,79%)) center / 100% 6px no-repeat; }
+#cutoff::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; background: white; border: 4px solid #66b89f; border-radius: 50%; }
+#cutoff:focus-visible { outline-color: white; }
+.time-scale { font: 12px var(--mono); color: #d5efee; }
+.lab-columns { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap: 3vw; align-items: start; }
+.preview-pane { grid-area: 1/1; min-height: 480px; }
+#preview-map > h3 { margin-bottom: 8px; }
+#preview-map svg { max-height: 330px; }
+#preview-map .node-inspector, #town-note { background: #e1efea; border-radius: 12px; border: 0; padding: 12px; }
+#map-status:empty { display: none; }
+.impact th, .impact td { padding: 9px 6px; vertical-align: middle; }
+.impact .selected-run { background: #e1efea; }
+#schedule-lab button[aria-pressed=true] { background: var(--teal); color: white; }
+.impact-track { height: 5px; margin-top: 5px; background: #cfdfdc; border-radius: 4px; }
+.impact-track i { display: block; height: 100%; background: var(--teal); border-radius: inherit; }
+@media (prefers-reduced-motion: no-preference) { .impact-track i { transition: width .13s ease-out; } }
+@media (max-width: 940px) {
+  .lab-columns { grid-template-columns: minmax(0,1fr); }
+  .preview-pane { grid-area: auto; min-height: 300px; }
+  .cutoff-control { grid-template-columns: minmax(0,1fr); gap: 4px; padding: 12px 16px; }
+  .cutoff-control label { justify-content: space-between; }
+  .impact table { font-size: 13px; }
+  #schedule-lab .impact button { padding: 6px 9px; }
+  .impact th, .impact td { padding: 6px 3px; white-space: normal; }
+  #schedule-lab { padding-top: 22px; }
+}

@@ -27,6 +27,8 @@ make setup demo
 
 The demo checks the benchmark files, evaluates L-Town's fixed schedules and replays the L-Town winner. Open http://127.0.0.1:8000 to select a network. Open Scenarios to replay a draw from 1 to 200. Reports use local simulation data. The app makes no model calls. Prior discovery entries are historical.
 
+Select **Try schedule** to compare all six towns at a shared closing time. The slider uses 48 local simulations per town, from 00:30 to 24:00. The map runs the selected schedule after a short pause. Every preview preserves the recorded program's midnight openings and changes only the closing time. Times outside 18:30–19:30 extend beyond the original search bounds. The exploratory sweep includes Ky8 after the fixed transfer test. It must not be used to select a winner for that test. Rebuild the [preview data](runs/summary/schedule-preview.csv) with `python -m scripts.preview_schedule`.
+
 Run `python -m scripts.single_candidate` to reproduce the [network summaries](runs/summary/single-candidate.csv) and [scenario records](runs/summary/single-draws.csv). Use the project virtual environment. The six source models must be available locally for offline use. Live model calls are disabled by default.
 
 ## Scope

@@ -13,9 +13,10 @@
   <a class="brand" href="{{ url_for('index').path }}"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="currentColor" d="M16 0C13 7 2 16 2 22a14 14 0 0028 0C30 15 19 6 16 0Z"/><path d="M4 21q6-5 12 0t12 0M6 27q5-4 10 0t10 0" stroke="#def2ec" stroke-width="2" fill="none"/></svg>Water Fairness</a>
   <nav aria-label="Workspace">
     {% if benchmarks %}
-    <a href="#explore">Explore</a>
+    <a href="#schedule-lab">Try schedule</a>
     <a href="#research">Evidence</a>
     {% endif %}
+    {% if run is defined and run.method == 'frozen' %}<a href="{{ url_for('index').path }}?town={{ run.network }}#schedule-lab">Try schedule</a>{% endif %}
     <a href="{{ url_for('index').path }}#library">Run library</a>
   </nav>
   {% if benchmarks %}<a class="nav-action" href="{{ url_for('detail', run_id=benchmarks.values()|first|first|attr('id')).path }}">Open workspace ↗</a>{% endif %}

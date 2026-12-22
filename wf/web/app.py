@@ -19,6 +19,7 @@ from wf.baselines import evaluate
 from wf.frozen import demand_samples, nominal
 from wf.limits import load_limits
 from wf.networks import load_zones
+from wf.preview import CLOSINGS, preview
 from wf.web import data
 from wf.web.data import METHODS, Run, fixed_evaluation, network_map
 
@@ -94,11 +95,31 @@ def index(
         request,
         "index.html",
         benchmarks={} if network or method or status else data.showcase(records),
+        previews=data.preview_rows() if not (network or method or status) else {},
         runs=filtered,
         networks=sorted({run.network for run in records}),
         filters={"network": network, "method": method, "status": status},
         classify=_outcome,
         total=len(records),
+    )
+
+
+@lru_cache(maxsize=8)
+def _preview_map(network: str, closing: int) -> dict[str, Any]:
+    return network_map(network, asdict(preview(network, closing)))
+
+
+@app.get("/preview/{network}/{closing}", response_class=HTMLResponse)
+def preview_map(request: Request, network: str, closing: int) -> HTMLResponse:
+    """Show a diagnostic supply map without saving or approving a schedule."""
+    if closing not in CLOSINGS or network not in data.preview_rows():
+        raise HTTPException(404, "Unknown schedule preview")
+    return _render(
+        request,
+        "preview_map.html",
+        map=_preview_map(network, closing),
+        network=network,
+        closing=f"{closing // 60:02}:{closing % 60:02}",
     )
 
 

@@ -44,3 +44,4 @@ date,task_id,model,effort,outcome,notes
 2026-12-22,D4-04,GPT-6,medium,partial,Six baseline traces and historical L-Town seed verified
 2026-12-22,D4-05,GPT-6,medium,pending,No observed mutation in original run and no new model usage authorised
 2026-12-22,D4-03,GPT-6,high,completed offline,One fixed L-Town program on six networks and 1200 demand draws with local scenario replay and reports
+2026-12-22,D5-04,GPT-6,medium,passed locally,Closing time slider with 288 local previews and interactive supply maps

@@ -1,11 +1,13 @@
-const mapInspectors = new Map();
+const mapInspectors = new WeakMap();
 
 for (const button of document.querySelectorAll("[data-print]")) {
   button.hidden = false;
   button.addEventListener("click", () => window.print());
 }
 
-for (const workspace of document.querySelectorAll("[data-map]")) {
+document.querySelectorAll("[data-map]").forEach(attachMap);
+
+function attachMap(workspace) {
   const controls = workspace.querySelector("[data-node-controls]");
   const picker = workspace.querySelector("[data-node-picker]");
   const worstOnly = workspace.querySelector("[data-worst-only]");
@@ -93,4 +95,102 @@ if (scene) {
     const paused = scene.classList.toggle("paused");
     motion.textContent = paused ? "Resume motion" : "Pause motion";
   });
+}
+
+const lab = document.querySelector("#schedule-lab");
+if (lab) {
+  const results = JSON.parse(lab.querySelector("#town-data").textContent);
+  const slider = lab.querySelector("#cutoff");
+  const rows = lab.querySelectorAll("[data-town]");
+  const pane = lab.querySelector("#preview-map");
+  const status = lab.querySelector("#map-status");
+  const benchmark = document.querySelector("#benchmark");
+  const town = new URLSearchParams(location.search).get("town");
+  if (Object.hasOwn(results, town)) {
+    benchmark.value = town;
+    benchmark.dispatchEvent(new Event("change"));
+  }
+  let active = benchmark.value;
+  let timer, request;
+  let visible = false;
+
+  async function loadMap(name, minutes) {
+    const controller = new AbortController();
+    request = controller;
+    const url = pane.dataset.url.replace("/TOWN/1140", "/" + encodeURIComponent(name) + "/" + minutes);
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+      if (!response.ok) throw new Error("Map unavailable");
+      const html = await response.text();
+      if (controller.signal.aborted) return;
+      const previous = pane.dataset.town === name ? pane.querySelector("select")?.value : null;
+      pane.innerHTML = html;
+      pane.dataset.town = name;
+      const workspace = pane.querySelector("[data-map]");
+      if (workspace) {
+        attachMap(workspace);
+        if (previous) mapInspectors.get(workspace)(previous);
+      }
+      pane.hidden = false;
+      status.textContent = "";
+    } catch (error) {
+      if (!controller.signal.aborted) status.textContent = "Map unavailable. Move the slider or select a town to retry.";
+    }
+  }
+
+  function updateImpact() {
+    const minutes = Number(slider.value);
+    const time = [Math.floor(minutes / 60), minutes % 60].map(n => String(n).padStart(2, "0")).join(":");
+    slider.setAttribute("aria-valuetext", time);
+    lab.querySelector("#close-time").value = time;
+    slider.style.setProperty("--elapsed", ((minutes - 30) / 1410 * 100) + "%");
+    for (const row of rows) {
+      const name = row.dataset.town;
+      const current = results[name][minutes];
+      const baseline = results[name][1140];
+      const score = Number(current.equity) * 100;
+      const change = score - Number(baseline.equity) * 100;
+      row.classList.toggle("selected-run", name === active);
+      row.querySelector("button").setAttribute("aria-pressed", String(name === active));
+      const value = row.querySelector("[data-score]");
+      value.textContent = current.rejected ? "Rejected" : score.toFixed(1);
+      value.classList.toggle("rejected", Boolean(current.rejected));
+      row.querySelector("i").style.width = score + "%";
+      row.querySelector("[data-change]").textContent = current.rejected || baseline.rejected
+        ? "—" : (change > 0.05 ? "+" : "") + change.toFixed(1);
+      row.querySelector("[data-water]").textContent = Number(current.volume).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+    const result = results[active][minutes];
+    lab.querySelector("#town-note").textContent = active + " at " + time + " · " +
+      (result.rejected ? "Rejected. " + result.rejected + "." :
+       "Equity " + (result.equity * 100).toFixed(1) + "%. Lowest tenth " + (result.worst_decile * 100).toFixed(1) + "%.") +
+      " Minimum pressure " + Number(result.pressure).toFixed(2) + " m.";
+    if (!visible) return;
+    clearTimeout(timer);
+    request?.abort();
+    pane.hidden = true;
+    status.textContent = "Simulating " + active + " at " + time + "…";
+    timer = setTimeout(() => loadMap(active, minutes), 280);
+  }
+
+  function selectTown(name) {
+    active = name;
+    updateImpact();
+  }
+  for (const row of rows) row.querySelector("button").addEventListener("click", () => selectTown(row.dataset.town));
+  benchmark.addEventListener("change", () => selectTown(benchmark.value));
+  slider.addEventListener("input", updateImpact);
+  lab.querySelector("#reset-time").addEventListener("click", () => {
+    slider.value = 1140;
+    updateImpact();
+  });
+  updateImpact();
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      visible = true;
+      observer.disconnect();
+      updateImpact();
+    }
+  });
+  observer.observe(lab);
 }

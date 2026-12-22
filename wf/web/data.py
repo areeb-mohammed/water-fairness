@@ -51,6 +51,16 @@ class MapNode:
     worst: bool
 
 
+@lru_cache(maxsize=1)
+def preview_rows() -> dict[str, dict[str, dict[str, str]]]:
+    """Index local hydraulic previews by town and closing minute."""
+    result: dict[str, dict[str, dict[str, str]]] = {}
+    with (SUMMARY / "schedule-preview.csv").open(encoding="utf-8") as source:
+        for row in csv.DictReader(source):
+            result.setdefault(row.pop("network"), {})[row.pop("closing")] = row
+    return result
+
+
 def runs() -> dict[str, Run]:
     """Return fixed, Bayesian, and archived discovery alternatives."""
     records: dict[str, Run] = {}

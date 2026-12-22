@@ -1,0 +1,41 @@
+<section id="schedule-lab" aria-labelledby="lab-heading">
+  <p class="eyebrow">Local simulation · Preview only</p>
+  <div class="lab-heading">
+    <h2 id="lab-heading">When should the water stop?</h2>
+    <button type="button" id="reset-time">Reset to 19:00</button>
+  </div>
+  <p>All zones open at midnight. Move the closing time to see how much daily demand each town meets. Recorded results and approvals stay unchanged.</p>
+  <div class="cutoff-control">
+    <label for="cutoff">Close valves at <output for="cutoff" id="close-time">19:00</output></label>
+    <div>
+      <input type="range" min="30" max="1440" step="30" value="1140" id="cutoff" aria-valuetext="19:00">
+      <div class="time-scale" aria-hidden="true"><span>00:30</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+    </div>
+  </div>
+  <div class="lab-columns">
+    <div class="impact">
+      <h3>Town impact</h3>
+      <p class="note">Select a town to inspect its map. Bars show equity at the least-served node. Changes are percentage points from 19:00.</p>
+      <table>
+        <thead><tr><th scope="col">Town</th><th scope="col" class="num">Equity (%)</th><th scope="col" class="num">Δ (pp)</th><th scope="col" class="num">Water (m³)</th></tr></thead>
+        <tbody>
+        {% for name, entries in benchmarks.items() %}
+          <tr data-town="{{ name }}">
+            <th scope="row"><button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button></th>
+            <td class="num"><span data-score>{{ metric(entries[0], 'equity') }}</span><div class="impact-track"><i></i></div></td>
+            <td class="num" data-change>—</td>
+            <td class="num" data-water>{{ "{:,.0f}".format(entries[0].data.row.volume_used|float) }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <p id="town-note" role="status"></p>
+      <p class="note">Rejected schedules have no equity score. Their maps are diagnostic only. Times outside 18:30–19:30 extend beyond the candidate’s original search range.</p>
+    </div>
+    <div class="preview-pane">
+      <p role="status" id="map-status">Select a town to load its network.</p>
+      <div id="preview-map" data-url="{{ url_for('preview_map', network='TOWN', closing=1140).path }}"></div>
+    </div>
+  </div>
+  <script type="application/json" id="town-data">{{ previews|tojson }}</script>
+</section>

@@ -15,7 +15,7 @@
       {% for name, entries in benchmarks.items() %}
       <a class="cta" data-network="{{ name }}"{% if not loop.first %} hidden{% endif %} href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare schedules <span aria-hidden="true">→</span></a>
       {% endfor %}
-      <a href="#library">Browse {{ total }} runs ↓</a>
+      <a href="#schedule-lab">Try schedule ↓</a>
     </div>
   </div>
   <section class="glass" aria-label="Benchmark comparison">
@@ -57,6 +57,7 @@
   </section>
   <button id="motion" hidden>Pause motion</button>
 </section>
+{% include "slider.html" %}
 <section class="evidence" id="research" aria-labelledby="study">
   <div>
     <p class="eyebrow">Research evidence</p>

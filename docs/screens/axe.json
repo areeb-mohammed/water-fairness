@@ -1,5 +1,6 @@
 {
   "runs-desktop": [],
+  "slider-desktop": [],
   "run-desktop": [],
   "compare-desktop": [],
   "schedule-desktop": [],
@@ -7,6 +8,7 @@
   "fixed-desktop": [],
   "scenario-desktop": [],
   "runs-mobile": [],
+  "slider-mobile": [],
   "run-mobile": [],
   "compare-mobile": [],
   "schedule-mobile": [],

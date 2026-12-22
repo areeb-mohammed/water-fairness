@@ -1,0 +1,3 @@
+{% from "map.html" import network_map %}
+<h3>{{ network }} · 00:00–{{ closing }}</h3>
+{{ network_map(map, network ~ ' preview at ' ~ closing, 'preview') }}

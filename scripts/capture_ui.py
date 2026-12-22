@@ -23,6 +23,20 @@ def check_review_flow(page: Page, base_url: str, run: str) -> None:
     expect(page.locator(".bars:visible")).to_contain_text("Rejected")
     page.get_by_role("button", name="Pause motion").click()
     page.get_by_role("button", name="Resume motion").click()
+    slider = page.locator("#cutoff")
+    slider.focus()
+    slider.press("Home")
+    expect(page.locator("#close-time")).to_have_text("00:30")
+    slider.press("End")
+    expect(page.locator("#close-time")).to_have_text("24:00")
+    page.locator("[data-town=Net1] button").click()
+    slider.press("ArrowLeft")
+    expect(page.locator("#preview-map h3").first).to_have_text(
+        "Net1 · 00:00–23:30", timeout=20000
+    )
+    page.locator("#reset-time").click()
+    expect(page.locator("#close-time")).to_have_text("19:00")
+    expect(page.locator("[data-town=Ky6] [data-score]")).to_have_text("97.9")
     page.get_by_role("link", name="Run library", exact=True).click()
     page.get_by_text("Worst-served 10%", exact=True).click()
     expect(
@@ -75,6 +89,7 @@ if __name__ == "__main__":
     run = "/runs/net1-bayes-opt-1"
     pages = {
         "runs": "/",
+        "slider": "/?town=L-Town#schedule-lab",
         "run": run,
         "compare": run + "/compare",
         "schedule": run + "/schedule",
@@ -94,6 +109,11 @@ if __name__ == "__main__":
                 if response is None or not response.ok:
                     raise RuntimeError(f"HTTP failure on {route}")
                 page.evaluate("document.fonts.ready")
+                if name == "slider":
+                    expect(page.locator("#preview-map svg")).to_be_visible(
+                        timeout=30000
+                    )
+                    assert page.evaluate("document.body.scrollWidth <= innerWidth")
                 if name == "runs":
                     page.wait_for_function(
                         "() => document.getAnimations().every(a => "
