@@ -1,5 +1,11 @@
 # Water Fairness
 
+[Download v0.3.0](https://github.com/areeb-mohammed/water-fairness/archive/refs/tags/v0.3.0.zip) · [Codex Evidence Pack](CODEX_EVIDENCE.md) · [PDF](docs/Codex-Evidence-Pack.pdf) · [Release notes](https://github.com/areeb-mohammed/water-fairness/releases/tag/v0.3.0) · [AGENTS.md](AGENTS.md)
+
+Extract the ZIP and run `python run_demo.py` with Python 3.11. On Windows, use `py -3.11 run_demo.py`. The first launch downloads dependencies and verified network inputs. Open [the local demo](http://127.0.0.1:8000/). No API key or model account is required.
+
+![Closing-time slider and town impact](docs/screens/slider-desktop.png)
+
 Water Fairness replays one [L-Town program](runs/summary/ltown-reference/candidates/candidate_001.py) on six networks. It opens all virtual zones from midnight to 19:00. Four networks passed their nominal checks and 798 of 1,200 demand draws passed. See the [results and limitations](docs/finding.md).
 
 ### Historical Net1 discovery
@@ -15,12 +21,12 @@ On Net1, discovery reached 100.0% equity in 18 hydraulic evaluations. Rotation r
 | Working result | [Baseline comparison](runs/summary/baselines.csv), [demand sensitivity](figures/robustness.png), [replay evidence](runs/summary/reference.json), [interface screens](docs/screens/) |
 | Originality | [Prior work](docs/originality.md), [finding and transfer status](docs/finding.md) |
 
-## Run the demo
+## Developer setup
 
-Python 3.11 and GNU Make are required.
+For the test suite, use Python 3.11 and GNU Make.
 
 ```sh
-git clone --branch d4-03-single-candidate https://github.com/areeb-mohammed/water-fairness.git
+git clone --branch v0.3.0 https://github.com/areeb-mohammed/water-fairness.git
 cd water-fairness
 make setup demo
 ```
