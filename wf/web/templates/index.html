@@ -1,21 +1,16 @@
 {% extends "base.html" %}
 {% from "scoring.html" import scoring_guide %}
-{% block title %}Runs · Water Fairness{% endblock %}
+{% block title %}Supply simulations · Water Fairness{% endblock %}
 {% block content %}
-<header class="page-heading">
-  <div>
-    <h1>Simulation runs</h1>
-    <p>Compare how supply schedules serve the demand nodes with the lowest share of daily demand.</p>
-  </div>
-</header>
-<div class="library-layout">
+{% if benchmarks %}{% include "showcase.html" %}{% else %}<h1>Simulation runs</h1>{% endif %}
+<div class="library-layout" id="library">
   <aside class="scoring-guide" aria-labelledby="library-guide-title">
     <h2 id="library-guide-title">Read the scores</h2>
     {{ scoring_guide() }}
   </aside>
   <section class="library-runs" aria-labelledby="run-table-title">
     <h2 id="run-table-title">Run library</h2>
-    <form method="get" action="{{ url_for('index').path }}" class="run-filters" aria-label="Filter simulation runs">
+    <form method="get" action="{{ url_for('index').path }}#library" class="run-filters" aria-label="Filter simulation runs">
       <div class="filter-field">
         <label for="filter-network">Network</label>
         <select name="network" id="filter-network">
@@ -40,7 +35,7 @@
         </select>
       </div>
       <button class="primary-action" type="submit">Apply filters</button>
-      {% if filters.network or filters.method or filters.status %}<a class="filter-reset" href="{{ url_for('index').path }}">Reset</a>{% endif %}
+      {% if filters.network or filters.method or filters.status %}<a class="filter-reset" href="{{ url_for('index').path }}#library">Reset</a>{% endif %}
     </form>
     <p class="results-count">{{ runs|length }} of {{ total }} runs</p>
     <p class="scroll-note">Scroll across the table for all measures.</p>

@@ -10,6 +10,18 @@ web = importlib.import_module("wf.web.app")
 RUN = "/runs/net1-bayes-opt-1"
 
 
+def test_bundled_comparison_and_scenario_export(tmp_path, monkeypatch) -> None:
+    monkeypatch.setattr(data, "RUNS", tmp_path)
+    client = TestClient(web.app)
+    home = client.get("/")
+    assert "4,336.6 m³" in home.text
+    assert "6,695.6 m³" in home.text
+    assert "65.6%" in home.text
+    assert "200/200" in home.text
+    download = client.get("/evidence/scenarios.csv")
+    assert download.content == (data.SUMMARY / "robustness.csv").read_bytes()
+
+
 def test_pages_render_benchmark_evidence() -> None:
     client = TestClient(web.app)
     for route, expected in [

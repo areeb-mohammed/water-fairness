@@ -58,3 +58,39 @@ for (const workspace of document.querySelectorAll("[data-map]")) {
     }
   });
 }
+
+const scene = document.querySelector("#explore");
+if (scene) {
+  const network = scene.querySelector("#benchmark");
+  network.addEventListener("change", () => {
+    for (const panel of scene.querySelectorAll("[data-network]")) {
+      panel.hidden = panel.dataset.network !== network.value;
+    }
+    document.querySelector(".nav-action").href =
+      scene.querySelector("[data-network]:not([hidden]) .chart-footer a").href;
+  });
+  network.dispatchEvent(new Event("change"));
+
+  for (const [selector, panels] of [[".chapters", ".story"], [".measures", ".glass [data-network]"]]) {
+    const group = scene.querySelector(selector);
+    group.hidden = false;
+    const buttons = group.querySelectorAll("button");
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        for (const panel of scene.querySelectorAll(panels)) {
+          panel.querySelectorAll(":scope > p, :scope > .bars").forEach((item, i) => {
+            item.hidden = index !== i;
+          });
+        }
+      });
+    });
+  }
+
+  const motion = scene.querySelector("#motion");
+  motion.hidden = false;
+  motion.addEventListener("click", () => {
+    const paused = scene.classList.toggle("paused");
+    motion.textContent = paused ? "Resume motion" : "Pause motion";
+  });
+}

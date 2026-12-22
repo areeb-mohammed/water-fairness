@@ -10,6 +10,18 @@ from playwright.sync_api import Page, expect, sync_playwright
 def check_review_flow(page: Page, base_url: str, run: str) -> None:
     """Exercise filters, demand-node controls, tabs and the print action."""
     page.goto(base_url)
+    page.get_by_role("button", name="Finding").click()
+    expect(page.locator(".story")).to_contain_text("shared closing time")
+    page.get_by_role("button", name="Withdrawals").click()
+    expect(page.locator(".bars:visible")).to_contain_text("4,336.6")
+    page.get_by_label("Benchmark network").select_option("Net1")
+    expect(page.locator(".bars:visible")).to_contain_text("6,695.6")
+    action = page.get_by_role("link", name="Compare schedules")
+    expect(action).to_have_count(1)
+    assert "/runs/net1-codex-" in (action.get_attribute("href") or "")
+    page.get_by_role("button", name="Pause motion").click()
+    page.get_by_role("button", name="Resume motion").click()
+    page.get_by_role("link", name="Run library", exact=True).click()
     page.get_by_text("Worst-served 10%", exact=True).click()
     expect(
         page.get_by_text("The demand-weighted average supply ratio", exact=False)
@@ -78,6 +90,11 @@ if __name__ == "__main__":
                 if response is None or not response.ok:
                     raise RuntimeError(f"HTTP failure on {route}")
                 page.evaluate("document.fonts.ready")
+                if name == "runs":
+                    page.wait_for_function(
+                        "() => document.getAnimations().every(a => "
+                        "a.effect.getTiming().iterations === Infinity)"
+                    )
                 page.screenshot(path=screens / f"{name}-{device}.png")
                 page.add_script_tag(path=args.axe)
                 violations = page.evaluate("async () => (await axe.run()).violations")

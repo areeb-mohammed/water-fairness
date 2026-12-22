@@ -1,0 +1,90 @@
+<section id="explore" aria-label="Water supply simulations">
+  {% include "reservoir.html" %}
+  <div class="intro">
+    <p class="eyebrow">Water distribution simulator</p>
+    <h1>A fair share<br><em>of water.</em></h1>
+    <div class="story" aria-live="polite">
+      <p>When water runs for just a few hours a day, who gets enough? See how changing valve schedules affects the least-served neighborhoods.</p>
+      <p hidden>We score each schedule by the share of daily demand met at its least-served node. A score of 100% means every node got enough.</p>
+      <p hidden>Codex found a shared closing time. In both recorded networks it matched all-open equity while drawing less water into household storage over one day.</p>
+    </div>
+    <div class="chapters" hidden>
+      {% for name in ['Challenge','Scoring','Finding'] %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>{% endfor %}
+    </div>
+    <div class="launch">
+      {% for name, entries in benchmarks.items() %}
+      <a class="cta" data-network="{{ name }}"{% if not loop.first %} hidden{% endif %} href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare schedules <span aria-hidden="true">→</span></a>
+      {% endfor %}
+      <a href="#library">Browse {{ total }} runs ↓</a>
+    </div>
+  </div>
+  <section class="glass" aria-label="Benchmark comparison">
+    <div class="chart-head">
+      <h2>Schedule comparison</h2>
+      <select aria-label="Benchmark network" id="benchmark">
+        {% for name in benchmarks %}<option>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="measures" hidden>
+      {% for label in ['Equity', 'Lowest 10%', 'Withdrawals'] %}<button aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>{% endfor %}
+    </div>
+    <div aria-live="polite">
+    {% for name, entries in benchmarks.items() %}
+      <div data-network="{{ name }}"{% if not loop.first %} hidden{% endif %}>
+        {% for key in ['equity','worst_decile','volume'] %}
+        <div class="bars"{% if not loop.first %} hidden{% endif %}>
+        {% for entry in entries %}
+          {% if key == 'volume' %}
+            {% set volume = entry.data.row.volume_used|float if entry.data.row else entry.data.evaluation.result.total_supplied_m3 %}
+            {% set scale = volume / (entries[1].data.row.volume_used|float) * 100 %}
+            {% set label = "{:,.1f} m³".format(volume) %}
+          {% else %}
+            {% set label = metric(entry,key) %}
+            {% set scale = label|replace('%','')|float %}
+          {% endif %}
+          <a href="{{ url_for('detail', run_id=entry.id).path }}"><span>{{ methods[entry.method] }}</span><i><b style="width:{{ scale }}%"></b></i><strong>{{ label }}</strong></a>
+        {% endfor %}
+        <p>{{ {'equity':'Daily demand met at the least-served node.', 'worst_decile':'Demand-weighted supply in the lowest tenth.', 'volume':'Household withdrawals relative to all open.'}[key] }}</p>
+        </div>
+        {% endfor %}
+        <div class="chart-footer"><span>Simulation only · Best seed</span><a href="{{ url_for('detail', run_id=entries[0].id).path }}">Inspect map ↗</a></div>
+      </div>
+    {% endfor %}
+    </div>
+  </section>
+  <button id="motion" hidden>Pause motion</button>
+</section>
+<section class="evidence" id="research" aria-labelledby="study">
+  <div>
+    <p class="eyebrow">Research evidence</p>
+    <h2 id="study">Behind the results</h2>
+    <p>Compare recorded simulations under changing demand. Virtual zone controls and household storage represent a single day. These schedules require human review.</p>
+    <a href="{{ url_for('download_scenarios').path }}" download>Download scenario results (CSV) ↓</a>
+  </div>
+  <div>
+    <details open><summary>How often did schedules pass?</summary>
+      <p>Median equity includes only scenarios that passed all limits.</p>
+      <div class="table-scroll" role="region" tabindex="0" aria-label="Demand scenarios">
+      <table>
+        <thead><tr><th scope="col">Network</th><th scope="col">Method</th><th scope="col" class="num">Passed</th><th scope="col" class="num">Median (%)</th></tr></thead>
+        <tbody>{% for row in scenarios if row.network in benchmarks %}
+          <tr><th scope="row">{{ row.network }}</th><td>{{ methods[row.method] }}</td><td class="num">{{ row.accepted }}/{{ row.scenarios }}</td><td class="num">{{ "%.1f"|format(row.median|float * 100) if row.median else '—' }}</td></tr>
+        {% endfor %}</tbody>
+      </table>
+      </div>
+    </details>
+    <details><summary>What did Codex contribute?</summary>
+      <p>Codex proposed schedule programs. The hydraulic simulator evaluated them. Fixed checks rejected invalid schedules before ranking. The shared cutoff used stored water to meet later demand. The difference in withdrawals does not establish recurring source savings.</p>
+      {% for name, entries in benchmarks.items() %}
+      <p>{{ name }} · {{ entries[0].evaluations }} evaluations · ${{ "%.3f"|format(entries[0].cost) }} estimated model cost · <a href="{{ url_for('report', run_id=entries[0].id).path }}">View report</a></p>
+      {% endfor %}
+      <p>The recorded L-Town call exceeded its token budget. Model effort, fit and transfer experiments remain incomplete.</p>
+    </details>
+    <details><summary>How do I review a schedule?</summary>
+      <p>Check the lowest-served nodes against rotation. Review the virtual zones, opening times and durations, then print the schedule or record a simulation review.</p>
+      {% for name, entries in benchmarks.items() %}
+      <p><a href="{{ url_for('compare', run_id=entries[0].id).path }}">Compare {{ name }}</a> · <a href="{{ url_for('schedule', run_id=entries[0].id).path }}">Review {{ name }} schedule</a></p>
+      {% endfor %}
+    </details>
+  </div>
+</section>

@@ -11,7 +11,7 @@ from typing import Any
 from urllib.parse import parse_qs
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -93,11 +93,23 @@ def index(
     return _render(
         request,
         "index.html",
+        benchmarks={} if network or method or status else data.showcase(records),
+        scenarios=data.scenario_results(),
         runs=filtered,
         networks=sorted({run.network for run in records}),
         filters={"network": network, "method": method, "status": status},
         classify=_outcome,
         total=len(records),
+    )
+
+
+@app.get("/evidence/scenarios.csv")
+def download_scenarios() -> FileResponse:
+    """Download recorded demand scenario summaries."""
+    return FileResponse(
+        data.SUMMARY / "robustness.csv",
+        media_type="text/csv",
+        filename="water-fairness-scenarios.csv",
     )
 
 

@@ -54,7 +54,13 @@ def runs() -> dict[str, Run]:
     """Return fixed, Bayesian, and archived discovery alternatives."""
     records: dict[str, Run] = {}
     seen_archives: set[tuple[str, str]] = set()
-    for path in sorted([*RUNS.glob("*/archive.json"), *RUNS.glob("*/*/archive.json")]):
+    for path in sorted(
+        {
+            *SUMMARY.glob("*/archive.json"),
+            *RUNS.glob("*/archive.json"),
+            *RUNS.glob("*/*/archive.json"),
+        }
+    ):
         archive = json.loads(path.read_text(encoding="utf-8"))
         if archive.get("historical"):
             continue
@@ -132,6 +138,37 @@ def runs() -> dict[str, Run]:
                     },
                 )
     return records
+
+
+def showcase(records: list[Run]) -> dict[str, list[Run]]:
+    """Group accepted benchmarks by network, using the best seed per method."""
+    groups: dict[str, list[Run]] = {}
+    for network in ("L-Town", "Net1"):
+        best: dict[str, Run] = {}
+        ranks: dict[str, tuple[float, float]] = {}
+        for run in records:
+            if run.network != network:
+                continue
+            score = (run.data.get("evaluation") or {}).get("score") or run.data.get(
+                "row"
+            )
+            if not score or score.get("equity") in ("", None):
+                continue
+            rank = float(score["equity"]), float(score["worst_decile"])
+            if run.method not in ranks or rank > ranks[run.method]:
+                best[run.method] = run
+                ranks[run.method] = rank
+        if best.keys() == METHODS.keys():
+            groups[network] = [
+                best[key] for key in ("codex", "all_open", "bayes_opt", "rotation")
+            ]
+    return groups
+
+
+def scenario_results() -> list[dict[str, str]]:
+    """Read sensitivity results independently of the nominal ranking."""
+    with (SUMMARY / "robustness.csv").open(encoding="utf-8") as source:
+        return list(csv.DictReader(source))
 
 
 @lru_cache(maxsize=12)
